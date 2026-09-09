@@ -10,7 +10,7 @@ const Hero = () => {
   };
 
   return (
-    <section id="hero" className="relative flex min-h-screen items-center justify-center overflow-hidden pt-28">
+    <section id="hero" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden pb-16 pt-24 sm:pt-28 lg:min-h-screen lg:pb-0">
       <div className="absolute inset-0 z-0">
         <img src={heroImage} alt="Cyber/data themed background" className="h-full w-full object-cover opacity-[0.13]" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,hsl(var(--background)/0.94)_0%,hsl(var(--background)/0.74)_48%,hsl(var(--background)/0.9)_100%)]" />
@@ -24,8 +24,8 @@ const Hero = () => {
         animate="visible"
         className="container relative z-10 mx-auto px-6"
       >
-        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-          <motion.div variants={staggerContainer} className="space-y-7 text-center lg:text-left">
+        <div className="grid items-center gap-9 sm:gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+          <motion.div variants={staggerContainer} className="space-y-5 text-center sm:space-y-7 lg:text-left">
             <motion.div
               variants={revealUp}
               className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-100 shadow-[0_0_24px_rgba(34,211,238,0.14)]"
@@ -35,7 +35,7 @@ const Hero = () => {
             </motion.div>
 
             <motion.div variants={revealUp} className="space-y-4">
-              <h1 className="text-balance text-5xl font-black leading-tight text-foreground md:text-7xl">
+              <h1 className="text-balance text-4xl font-black leading-tight text-foreground sm:text-5xl md:text-7xl">
                 Ashley Van Rooyen
               </h1>
               <p className="text-balance text-xl font-semibold text-cyan-100 md:text-2xl">
@@ -46,7 +46,7 @@ const Hero = () => {
               </p>
             </motion.div>
 
-            <motion.p variants={revealUp} className="mx-auto max-w-3xl text-lg leading-8 text-muted-foreground lg:mx-0">
+            <motion.p variants={revealUp} className="mx-auto max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8 lg:mx-0">
               I build practical apps, analyze messy data, and explore cybersecurity through real projects,
               hackathons, and hands-on technical work.
             </motion.p>
@@ -133,7 +133,7 @@ const Hero = () => {
       <motion.button
         type="button"
         onClick={scrollToProjects}
-        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 rounded-full border border-white/10 bg-white/5 p-3 text-muted-foreground backdrop-blur transition-colors hover:text-cyan-200"
+        className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 rounded-full border border-white/10 bg-white/5 p-3 text-muted-foreground backdrop-blur transition-colors hover:text-cyan-200 lg:block"
         aria-label="Scroll to projects"
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}

@@ -49,5 +49,7 @@ export const cardReveal: Variants = {
 
 export const viewportOnce = {
   once: true,
-  amount: 0.18,
+  // Tall mobile sections can never place 18% of themselves in a short viewport.
+  // A low threshold reveals content as soon as the section genuinely arrives.
+  amount: 0.04,
 };

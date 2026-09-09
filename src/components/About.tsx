@@ -11,14 +11,14 @@ const focusAreas = [
 
 const About = () => {
   return (
-    <section id="about" className="relative py-20">
+    <section id="about" className="relative py-12 sm:py-16 lg:py-20">
       <div className="container mx-auto px-6">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[0.95fr_1.05fr]"
+          className="mx-auto grid max-w-6xl items-center gap-8 sm:gap-10 lg:grid-cols-[0.95fr_1.05fr]"
         >
           <motion.div variants={cardReveal} className="glass-panel relative overflow-hidden rounded-2xl p-4">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(34,211,238,0.16),transparent_34%),radial-gradient(circle_at_80%_0%,rgba(168,85,247,0.12),transparent_32%)]" />

@@ -13,7 +13,7 @@ import CyberBackground from "@/components/CyberBackground";
 
 const Index = () => {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background">
+    <div className="relative min-h-screen overflow-x-clip bg-background">
       <CyberBackground />
       <Navbar />
       <main className="relative z-10">

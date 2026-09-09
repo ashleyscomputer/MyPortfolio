@@ -14,14 +14,14 @@ const getExperienceIcon = (title: string) => {
 
 const Experience = () => {
   return (
-    <section id="experience" className="relative py-20">
+    <section id="experience" className="relative py-12 sm:py-16 lg:py-20">
       <div className="container mx-auto px-6">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="space-y-14"
+          className="space-y-9 sm:space-y-12 lg:space-y-14"
         >
           <motion.div variants={revealUp} className="mx-auto max-w-3xl text-center">
             <p className="section-kicker">Experience</p>
@@ -34,7 +34,7 @@ const Experience = () => {
           <div className="relative mx-auto max-w-6xl">
             <div className="absolute left-5 top-0 h-full w-px bg-gradient-to-b from-cyan-300/0 via-cyan-300/60 to-fuchsia-300/0 shadow-[0_0_22px_rgba(34,211,238,0.45)] md:left-1/2" />
 
-            <div className="space-y-8">
+            <div className="space-y-5 sm:space-y-8">
               {experiences.map((exp, index) => {
                 const Icon = getExperienceIcon(exp.title);
                 const isLeft = index % 2 === 0;

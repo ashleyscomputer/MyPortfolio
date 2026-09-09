@@ -19,14 +19,14 @@ const Skills = () => {
   const scrollingSkills = [...marqueeSkills, ...marqueeSkills];
 
   return (
-    <section id="skills" className="relative py-20">
+    <section id="skills" className="relative py-12 sm:py-16 lg:py-20">
       <div className="container mx-auto px-6">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="space-y-12"
+          className="space-y-8 sm:space-y-10 lg:space-y-12"
         >
           <motion.div variants={revealUp} className="mx-auto max-w-3xl text-center">
             <p className="section-kicker">Technical Stack</p>
@@ -48,7 +48,7 @@ const Skills = () => {
 
           <motion.div
             variants={staggerContainer}
-            className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
+            className="mx-auto grid max-w-7xl grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3"
           >
             {skillCategories.map((category) => {
               const Icon = iconMap[category.title] ?? Code2;

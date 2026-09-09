@@ -7,14 +7,14 @@ import { cardReveal, revealUp, staggerContainer, viewportOnce } from "@/lib/anim
 
 const Certifications = () => {
   return (
-    <section id="certifications" className="relative py-20">
+    <section id="certifications" className="relative py-12 sm:py-16 lg:py-20">
       <div className="container mx-auto px-6">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="space-y-12"
+          className="space-y-8 sm:space-y-10 lg:space-y-12"
         >
           <motion.div variants={revealUp} className="mx-auto max-w-3xl text-center">
             <p className="section-kicker">Credentials</p>
@@ -24,7 +24,7 @@ const Certifications = () => {
             </p>
           </motion.div>
 
-          <motion.div variants={staggerContainer} className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <motion.div variants={staggerContainer} className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
             {certifications.map((cert) => (
               <motion.div key={cert.title} variants={cardReveal} whileHover={{ y: -6, scale: 1.01 }}>
                 <Card className="glass-panel group h-full rounded-2xl transition-all duration-300 hover:border-lime-300/35 hover:shadow-[0_0_40px_rgba(190,242,100,0.12)]">

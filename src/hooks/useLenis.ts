@@ -4,8 +4,9 @@ import Lenis from "lenis";
 export const useLenis = () => {
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersNativeTouchScroll = window.matchMedia("(pointer: coarse)").matches;
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || prefersNativeTouchScroll) {
       return;
     }
 

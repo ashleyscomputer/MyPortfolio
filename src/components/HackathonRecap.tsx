@@ -4,7 +4,7 @@ import { cardReveal, revealUp, staggerContainer, viewportOnce } from "@/lib/anim
 
 const HackathonRecap = () => {
   return (
-    <section id="hackathon-recap" className="relative py-16">
+    <section id="hackathon-recap" className="relative py-10 sm:py-14 lg:py-16">
       <div className="container mx-auto px-6">
         <motion.div
           variants={staggerContainer}

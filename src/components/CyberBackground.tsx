@@ -122,7 +122,7 @@ const CyberBackground = () => {
       <div className="cyber-grid absolute inset-0" />
       <div className="cyber-scanline absolute inset-0" />
       <div ref={glowRef} className="mouse-glow absolute inset-0" />
-      {particlesReady && (
+      {particlesReady && !isMobile && (
         <Particles id="cyber-particles" className="absolute inset-0 opacity-80" options={options} />
       )}
     </div>
