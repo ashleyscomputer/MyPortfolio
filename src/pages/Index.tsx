@@ -1,3 +1,4 @@
+import { ArrowUpRight, Award, Briefcase, Code2, PlayCircle, Trophy, UserRound } from "lucide-react";
 import ProfileTerminal from "@/components/ProfileTerminal";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
@@ -24,22 +25,27 @@ const Index = () => {
         <section id="profile" className="profile-index mx-auto max-w-6xl scroll-mt-16 px-6">
           <h2>Behind the code</h2>
           <ProfileTerminal />
-          {[
-            { title: "About Ashley", caption: "From Kimberley to ICT", content: <About /> },
-            { title: "Skills & interests", caption: "What I’m building and learning", content: <Skills /> },
-            { title: "Experience", caption: "From fieldwork to IT", content: <Experience /> },
-            { title: "Certifications", caption: "From networking to Security+", content: <Certifications /> },
-            { title: "Achievements", caption: "Where my teams placed", content: <Achievements /> },
-            { title: "Hackathon recap", caption: "Inside our Security Summit win", content: <HackathonRecap /> },
-          ].map(({ title, caption, content }) => (
-            <details key={title}>
-              <summary>
-                <span>{title}</span>
-                <span className="text-sm text-muted-foreground">{caption}</span>
-              </summary>
-              {content}
-            </details>
-          ))}
+          <div className="profile-tiles">
+            {[
+              { icon: UserRound, title: "About me", caption: "My story in Kimberley", content: <About /> },
+              { icon: Code2, title: "Skills & interests", caption: "Linux, databases and more", content: <Skills /> },
+              { icon: Briefcase, title: "Experience", caption: "Follow my career timeline", content: <Experience /> },
+              { icon: Award, title: "Certifications", caption: "Explore my Security+ badge", content: <Certifications /> },
+              { icon: Trophy, title: "Achievements", caption: "Hackathon wins and placements", content: <Achievements /> },
+              { icon: PlayCircle, title: "Hackathon recap", caption: "Watch our Security Summit win", content: <HackathonRecap /> },
+            ].map(({ icon: Icon, title, caption, content }) => (
+              <details key={title} onToggle={({ currentTarget }) => {
+                if (currentTarget.open) currentTarget.scrollIntoView({ block: "start" });
+              }}>
+                <summary>
+                  <Icon className="profile-symbol" aria-hidden="true" />
+                  <span><strong>{title}</strong><small>{caption}</small></span>
+                  <ArrowUpRight className="profile-arrow" aria-hidden="true" />
+                </summary>
+                {content}
+              </details>
+            ))}
+          </div>
         </section>
 
       </main>
