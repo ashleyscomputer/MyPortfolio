@@ -25,6 +25,20 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "drift-car-rental",
+    title: "Drift Car Rental",
+    summary: "A South African rental catalogue and booking experience covering 70 vehicles across five branches.",
+    description: "Drift connects a guest booking flow with a fleet calendar and an operations dashboard. The university project models rental pricing, extras, availability and cancellation requests.",
+    role: "Full-stack development",
+    year: "2026",
+    category: "Web",
+    tech: ["Vehicle catalogue", "Booking calendar", "Admin dashboard"],
+    highlights: ["Browse 70 vehicles by type, price and availability", "Choose rental extras and see a booking total", "Manage reservations through calendar and table views"],
+    coverImage: "/assets/project-covers/drift-original.webp",
+    images: ["/assets/project-covers/drift-desktop.webp", "/assets/project-covers/drift-mobile.webp"],
+    links: { live: "https://drift-car-rental.vercel.app", repo: "https://github.com/ashleyscomputer/drift-car-rental" },
+  },
+  {
     slug: "dataquest-loan-risk-dashboard",
     title: "FNB DataQuest – Credit Risk Modelling",
     summary:
@@ -170,10 +184,10 @@ export const projects: Project[] = [
     coverImage: "/assets/project-covers/kickstreet-cover.png",
     coverLabel: "Security-minded commerce",
     links: {
-      live: "#",
-      demo: "#",
+      live: "https://kick-street.vercel.app",
+      repo: "https://github.com/ashleyscomputer/KickStreet",
     },
-    images: ["sneaker-website"],
+    images: ["/assets/project-covers/kickstreet-desktop.webp", "/assets/project-covers/kickstreet-mobile.webp", "sneaker-website"],
   },
   {
     slug: "nfc-student-card",

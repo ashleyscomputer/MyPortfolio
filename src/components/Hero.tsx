@@ -33,7 +33,7 @@ const Hero = () => {
                 Ashley Van Rooyen
               </h1>
               <p className="text-balance text-xl font-semibold text-cyan-100 md:text-2xl">
-                ICT student &amp; full-stack developer
+                ICT graduate &amp; full-stack developer
               </p>
               <p className="text-balance text-xl font-bold text-cyan-200 md:text-2xl">
                 Data, AI &amp; cybersecurity

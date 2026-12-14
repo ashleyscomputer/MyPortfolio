@@ -49,11 +49,11 @@ export const experiences: Experience[] = [
     },
   },
   {
-    title: "ICT Student",
+    title: "ICT Graduate",
     company: "Sol Plaatje University",
-    period: "Jan 2022 - Present",
+    period: "Started January 2022",
     description:
-      "Final year student pursuing a degree in Information and Communication Technology with focus on software development, data analytics, and cybersecurity.",
+      "Graduated in Information and Communication Technology with a focus on software development, data analytics, and cybersecurity.",
     achievements: [
       "Regional Winner at Security Summit 2025 Hackathon",
       "3rd Place, Technical Division at the Annual DIRISA Student Datathon Challenge 2025",

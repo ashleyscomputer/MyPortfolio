@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, CheckCircle, DatabaseZap, ExternalLink, Github, ShieldCheck, Sparkles, Target } from "lucide-react";
 import { motion } from "framer-motion";
 import { projects } from "@/data/projects";
+import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -249,12 +250,16 @@ const ProjectDetail = () => {
                     }
 
                     return (
-                      <img
-                        key={img}
-                        src={galleryImage}
-                        alt={`${project.title} screenshot ${index + 1}`}
-                        className="w-full rounded-2xl border border-white/10"
-                      />
+                      <Dialog key={img}>
+                        <DialogTrigger className="group overflow-hidden rounded-lg border border-white/10 bg-black/20 p-2 text-left">
+                          <img loading="lazy" src={galleryImage} alt={`${project.title} screenshot ${index + 1}`} className="h-48 w-full object-contain" />
+                          <span className="block px-2 pt-2 text-sm underline underline-offset-4">{img.includes("-mobile.webp") ? "Mobile view" : img.includes("-desktop.webp") ? "Desktop view" : "Enlarge image"}</span>
+                        </DialogTrigger>
+                        <DialogContent aria-describedby={undefined} className="w-[94vw] max-w-6xl">
+                          <DialogTitle>{project.title}</DialogTitle>
+                          <img src={galleryImage} alt={`${project.title} enlarged view ${index + 1}`} className="max-h-[78vh] w-full object-contain" />
+                        </DialogContent>
+                      </Dialog>
                     );
                   })}
                 </div>

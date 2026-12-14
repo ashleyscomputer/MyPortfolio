@@ -36,7 +36,7 @@ const About = () => {
             </motion.div>
 
             <motion.p variants={revealUp} className="text-lg leading-8 text-muted-foreground">
-              I’m an ICT student at Sol Plaatje University with a strong interest in cybersecurity, full-stack
+              I’m an ICT graduate from Sol Plaatje University with a strong interest in cybersecurity, full-stack
               development, and data-driven solutions. I enjoy building practical systems, exploring ethical hacking,
               and turning technical ideas into polished user experiences.
             </motion.p>
