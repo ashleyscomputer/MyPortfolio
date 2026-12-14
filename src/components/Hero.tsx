@@ -1,4 +1,4 @@
-import { ArrowDown, Download, Github, Linkedin, Mail, ShieldCheck } from "lucide-react";
+import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
 import { motion } from "framer-motion";
 import QuoteRequest from "./QuoteRequest";
 import { Button } from "./ui/button";
@@ -20,15 +20,7 @@ const Hero = () => {
         className="container relative z-10 mx-auto px-6"
       >
         <div className="grid items-center gap-9 sm:gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-          <motion.div variants={staggerContainer} className="space-y-5 text-center sm:space-y-7 lg:text-left">
-            <motion.div
-              variants={revealUp}
-              className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-100 shadow-[0_0_24px_rgba(34,211,238,0.14)]"
-            >
-              <ShieldCheck className="h-4 w-4" />
-              Cybersecurity • Big Data • Development
-            </motion.div>
-
+          <motion.div variants={staggerContainer} className="space-y-4 text-center sm:space-y-5 lg:text-left">
             <motion.div variants={revealUp} className="space-y-4">
               <h1 className="text-balance text-4xl font-black leading-tight text-foreground sm:text-5xl md:text-7xl">
                 Ashley Van Rooyen
@@ -72,7 +64,7 @@ const Hero = () => {
               </div>
             </motion.div>
 
-            <motion.div variants={revealUp} className="flex justify-center gap-5 pt-5 lg:justify-start">
+            <motion.div variants={revealUp} className="flex justify-center gap-5 pt-1 lg:justify-start">
               <a
                 href="https://www.linkedin.com/in/ashleyvanrooyen"
                 target="_blank"
@@ -108,16 +100,6 @@ const Hero = () => {
         </div>
       </motion.div>
 
-      <motion.button
-        type="button"
-        onClick={scrollToProjects}
-        className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 rounded-full border border-white/10 bg-white/5 p-3 text-muted-foreground backdrop-blur transition-colors hover:text-cyan-200 lg:block"
-        aria-label="Scroll to projects"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <ArrowDown className="h-5 w-5" />
-      </motion.button>
     </section>
   );
 };

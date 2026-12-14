@@ -27,9 +27,7 @@ const Navbar = () => {
             className="group text-left text-lg font-bold text-foreground transition-colors hover:text-primary md:text-xl"
           >
             <span className="aurora-text">Ashley Van Rooyen</span>
-            <span className="block text-[10px] font-medium uppercase tracking-[0.25em] text-muted-foreground group-hover:text-cyan-200">
-              Cybersecurity • Data • Development
-            </span>
+
           </button>
 
           {/* Desktop Navigation */}
