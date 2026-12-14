@@ -34,8 +34,7 @@ export default function BookingStory() {
           <Check key={selected} size={17} strokeWidth={3} /> Sample booking confirmed for {selected}
         </div>
       </div>
-      <p className="delivery-note"><CheckCheck size={16} /> App delivered</p>
-      <p className="client-message client-feedback">Love it! My clients can book in two taps.</p>
+      <p className="client-message client-feedback">I love the booking system! Picking a time is so easy.</p>
     </div>
   );
 }

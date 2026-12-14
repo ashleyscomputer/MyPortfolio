@@ -16,7 +16,7 @@
   background: #253944;
   color: #f3faf9;
 }
-.ashley-reply, .delivery-note, .demo-result, .typing-dots {
+.ashley-reply, .demo-result, .typing-dots {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -46,7 +46,6 @@
 .demo-times button[aria-pressed=true] { color: white; background: #13564f; }
 .demo-times button:focus-visible { outline: 2px solid #155e75; outline-offset: 2px; }
 .demo-result { color: #12564a; font-size: .78rem; }
-.delivery-note { justify-self: end; color: #bcf6e9; font-size: .8rem; }
 @keyframes message-in {
   from { opacity: 0; transform: translateY(10px) scale(.96); }
   to { opacity: 1; transform: none; }
@@ -70,7 +69,6 @@
   .arrived .demo-times button:nth-child(2) { animation-delay: 3s; }
   .arrived .demo-times button:nth-child(3) { animation-delay: 3.1s; }
   .arrived .demo-result { animation: message-in .35s 3.55s both; }
-  .arrived .delivery-note { animation: message-in .35s 4s both; }
   .arrived .client-feedback { animation: message-in .4s 4.6s both; }
   .booking-story:focus-within * { animation: none !important; }
 }
