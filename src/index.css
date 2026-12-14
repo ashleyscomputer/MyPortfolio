@@ -213,15 +213,37 @@
   box-shadow: 0 0 26px hsl(188 94% 53% / 0.14);
 }
 
-.aurora-text {
-  background: linear-gradient(90deg, hsl(188 100% 84%), hsl(307 94% 78%), hsl(84 90% 72%));
-  background-size: 180% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: aurora-slide 8s ease-in-out infinite alternate;
+.striped-name {
+  display: inline-block;
+  color: white;
+  letter-spacing: -.035em;
+  font-weight: 800;
 }
 
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    .striped-name {
+      background-image: linear-gradient(115deg,
+        white calc(50% - 13px), black calc(50% - 13px) calc(50% - 10px),
+        white calc(50% - 10px) calc(50% - 5px), black calc(50% - 5px) calc(50% - 1px),
+        white calc(50% - 1px) calc(50% + 4px), black calc(50% + 4px) calc(50% + 7px),
+        white calc(50% + 7px));
+      background-size: 260% 100%;
+      background-position: 50% 50%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .striped-name { animation: name-sweep 4.5s ease-in-out infinite; }
+    }
+  }
+}
+
+@keyframes name-sweep {
+  0% { background-position: 100% 50%; }
+  45%, 100% { background-position: 0% 50%; }
+}
 .rgb-easter-egg {
   position: relative;
   isolation: isolate;
@@ -433,15 +455,6 @@
   46%,
   100% {
     opacity: 0;
-  }
-}
-
-@keyframes aurora-slide {
-  from {
-    background-position: 0% 50%;
-  }
-  to {
-    background-position: 100% 50%;
   }
 }
 

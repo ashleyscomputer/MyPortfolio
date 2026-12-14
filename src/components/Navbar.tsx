@@ -25,9 +25,9 @@ const Navbar = () => {
         <div className="flex items-center justify-between gap-2">
           <button
             onClick={() => scrollToSection("#hero")}
-            className="group mr-auto text-left text-sm sm:text-lg font-bold text-foreground transition-colors hover:text-primary md:text-xl"
+            className="mr-auto text-left text-sm sm:text-lg font-bold text-white md:text-xl"
           >
-            <span className="aurora-text">Ashley Van Rooyen</span>
+            <span className="striped-name">Ashley Van Rooyen</span>
 
           </button>
 
