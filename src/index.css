@@ -620,17 +620,21 @@ main .section-kicker { color: #bbd4c4; letter-spacing: .18em; }
 
 .profile-list {
   display: grid;
-  gap: 10px;
+  gap: 14px;
   font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
   color: white;
 }
+
 .profile-list details {
   background: #000;
-  border: 1px solid #505050;
+  border: 1px solid #353535;
   border-radius: 18px;
 }
+
 .profile-list summary {
+  --silver-edge: linear-gradient(110deg, #333 0%, #666 12%, #fff 19%, #888 23%, #333 34%, #333 50%, #666 62%, #fff 69%, #888 73%, #333 84%, #333 100%);
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: clamp(12px, 2vw, 22px);
@@ -642,31 +646,47 @@ main .section-kicker { color: #bbd4c4; letter-spacing: .18em; }
   line-height: 1.25;
   letter-spacing: -.03em;
   border-radius: inherit;
-  background: white;
-  color: black;
+  background: #000;
+  color: #fff;
 }
+
 .profile-list summary small {
   display: block;
   margin-top: 4px;
-  color: #484848;
+  color: #bebebe;
   font-size: clamp(.78rem, 1.1vw, .9rem);
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: -.01em;
 }
+
 .profile-list summary::-webkit-details-marker { display: none; }
+
+/* The two layers share the same highlight, with a diffuse halo behind the rim. */
+.profile-list summary::before,
 .profile-list summary::after {
   content: "";
   position: absolute;
-  inset: 4px;
-  border: 1px solid #111;
-  border-radius: 14px;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
   pointer-events: none;
-  clip-path: inset(0 50%);
+  opacity: 0;
+  background: var(--silver-edge) 0 0 / 200% 100%;
 }
-.profile-list summary:is(:hover,:focus-visible)::after { clip-path: inset(0); }
-.profile-list summary:focus-visible { outline: 2px solid white; outline-offset: 3px; }
-.profile-symbol { color: black; stroke-width: 1.8; flex: none; }
+
+.profile-list summary::before { filter: blur(7px); }
+.profile-list summary::after {
+  border: 1px solid transparent;
+  background: linear-gradient(#000, #000) padding-box, var(--silver-edge) 0 0 / 200% 100% border-box;
+}
+
+.profile-list summary:is(:hover, :focus-visible, :active)::before { opacity: .55; }
+.profile-list summary:is(:hover, :focus-visible, :active)::after,
+.profile-list details[open] summary::after { opacity: 1; }
+.profile-list summary:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.profile-symbol { stroke-width: 1.65; flex: none; }
+
 .profile-arrow {
   margin-left: auto;
   flex: none;
@@ -674,11 +694,13 @@ main .section-kicker { color: #bbd4c4; letter-spacing: .18em; }
   height: 30px;
   padding: 6px;
   border-radius: 50%;
-  background: black;
-  color: white;
+  background: #181818;
+  border: 1px solid #414141;
+  color: #fff;
 }
-.profile-list summary:is(:hover,:focus-visible) .profile-arrow,
-.profile-list details[open] .profile-arrow { box-shadow: 0 0 0 3px #0002; }
+
+.profile-list summary:is(:hover, :focus-visible) .profile-arrow,
+.profile-list details[open] .profile-arrow { border-color: #ddd; background: #262626; }
 .profile-list details[open] .profile-arrow path:last-child { opacity: 0; }
 .profile-list details > section {
   border: 0;
@@ -686,10 +708,18 @@ main .section-kicker { color: #bbd4c4; letter-spacing: .18em; }
 }
 .profile-list .container { padding-inline: 0; }
 .profile-list h2 { font-size: clamp(1.75rem, 4vw, 3rem); margin-bottom: .75rem; }
+
+@keyframes silver-sweep {
+  to { background-position: 100% 0; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .profile-list summary::after { transition: clip-path .36s cubic-bezier(.2,.7,.3,1); }
-  .profile-arrow, .profile-arrow path { transition: background .2s, color .2s, transform .25s, opacity .2s; }
-  .profile-list summary:is(:hover,:focus-visible) .profile-arrow { transform: scale(1.08); }
+  .profile-list summary::before,
+  .profile-list summary::after { transition: opacity .25s ease; }
+  .profile-list summary:is(:hover, :focus-visible)::before,
+  .profile-list summary:is(:hover, :focus-visible)::after { animation: silver-sweep 4s linear infinite; }
+  .profile-arrow, .profile-arrow path { transition: border-color .2s, background .2s, transform .25s, opacity .2s; }
+  .profile-list summary:is(:hover, :focus-visible) .profile-arrow { transform: scale(1.08); }
   .profile-list summary:active .profile-arrow { transform: scale(.94); }
   .profile-list details[open] > section { animation: career-arrive .25s ease-out; }
 }
