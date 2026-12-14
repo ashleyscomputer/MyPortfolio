@@ -1,10 +1,11 @@
-import { ArrowDown, Download, Github, Linkedin, Mail, ShieldCheck, Sparkles } from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowDown, Download, Github, Linkedin, Mail, ShieldCheck } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "./ui/button";
 
 import { cardReveal, revealUp, staggerContainer } from "@/lib/animations";
 
 const Hero = () => {
+  const reducedMotion = useReducedMotion();
   const scrollToProjects = () => {
     document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -99,26 +100,8 @@ const Hero = () => {
             </motion.div>
           </motion.div>
 
-          <motion.div variants={cardReveal} className="mx-auto w-full max-w-sm lg:max-w-md">
-            <div className="glass-panel relative overflow-hidden rounded-2xl p-4">
-              <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan-300/20 blur-3xl" />
-              <div className="absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-fuchsia-400/15 blur-3xl" />
-              <img
-                src="/assets/Me.jpeg"
-                alt="Ashley Van Rooyen profile portrait"
-                className="relative aspect-[4/5] w-full rounded-xl object-cover"
-              />
-              <div className="relative mt-4 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-background/55 p-4 backdrop-blur">
-                <div>
-                  <p className="text-sm font-bold text-foreground">Ashley Van Rooyen</p>
-                  <p className="text-xs text-muted-foreground">@ashleyscomputer (github) </p>
-                </div>
-                <div className="flex items-center gap-1 rounded-full border border-lime-300/25 bg-lime-300/10 px-3 py-1 text-xs font-semibold text-lime-100">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Open to Work
-                </div>
-              </div>
-            </div>
+          <motion.div variants={cardReveal} className="film-frame">
+            <video aria-label="Looping sculpture of woven turquoise and copper filaments" controls muted loop playsInline autoPlay={!reducedMotion} preload="metadata" poster="/assets/signal-study.jpg" src="/assets/signal-study.webm" />
           </motion.div>
         </div>
       </motion.div>
@@ -138,4 +121,5 @@ const Hero = () => {
 };
 
 export default Hero;
+
 

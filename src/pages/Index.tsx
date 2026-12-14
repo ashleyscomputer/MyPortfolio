@@ -19,13 +19,16 @@ const Index = () => {
       <main className="relative z-10">
         <Hero />
         <Projects />
-        <Skills />
-        <About />
-
-        <Achievements />
-        <HackathonRecap />
-        <Experience />
-        <Certifications />
+        <section id="profile" className="profile-index container mx-auto px-6">
+          <h2>Profile &amp; credentials</h2>
+          {[
+            ["About Ashley", <About />], ["Skills", <Skills />],
+            ["Certifications", <Certifications />], ["Experience", <Experience />],
+            ["Achievements", <Achievements />], ["Hackathon recap", <HackathonRecap />],
+          ].map(([title, content]) => (
+            <details key={String(title)}><summary>{title}</summary>{content}</details>
+          ))}
+        </section>
         <Contact />
       </main>
       <Footer />
@@ -34,4 +37,5 @@ const Index = () => {
 };
 
 export default Index;
+
 

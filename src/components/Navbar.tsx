@@ -7,10 +7,8 @@ const Navbar = () => {
 
   const navItems = [
     { label: "Home", href: "#hero" },
-    { label: "Skills", href: "#skills" },
     { label: "Projects", href: "#projects" },
-    { label: "Achievements", href: "#achievements" },
-    { label: "Experience", href: "#experience" },
+    { label: "Profile", href: "#profile" },
     { label: "Contact", href: "#contact" },
   ];
 
@@ -54,7 +52,7 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <button
-            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle navigation" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}
             className="md:hidden text-foreground"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -86,3 +84,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+

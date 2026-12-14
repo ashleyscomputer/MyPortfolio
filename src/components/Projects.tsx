@@ -200,6 +200,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
 };
 
 const Projects = () => {
+  const [expanded, setExpanded] = useState(false);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<ProjectFilter>("All");
 
@@ -281,11 +282,14 @@ const Projects = () => {
           </motion.div>
 
           <motion.div variants={staggerContainer} className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {filteredProjects.map((project) => (
+            {(expanded || search || filter !== "All" ? filteredProjects : filteredProjects.slice(0, 3)).map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </motion.div>
 
+          {!search && filter === "All" && filteredProjects.length > 3 && (
+            <Button variant="outline" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? "Show selected projects" : `View all ${filteredProjects.length} projects`}</Button>
+          )}
           {filteredProjects.length === 0 && (
             <motion.div variants={revealUp} className="py-12 text-center">
               <p className="text-lg text-muted-foreground">
@@ -300,4 +304,5 @@ const Projects = () => {
 };
 
 export default Projects;
+
 
