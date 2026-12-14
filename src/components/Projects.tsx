@@ -1,5 +1,5 @@
-import { useMemo, useState, type MouseEvent } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useMemo, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { BrainCircuit, ExternalLink, FileText, Github, Search, ShieldCheck, Sparkles } from "lucide-react";
 import { projects, type Project } from "@/data/projects";
 import { Badge } from "./ui/badge";
@@ -11,7 +11,7 @@ import sneakerWebsiteImg from "@/assets/sneaker-website.png";
 import nfcStudentCardImg from "@/assets/nfc-student-card.webp";
 import gbvPanicButtonImg from "@/assets/gbv-panic-button.jpg";
 import studentPortalImg from "@/assets/student-portal.jpg";
-import { cardReveal, revealUp, staggerContainer, viewportOnce } from "@/lib/animations";
+import { revealUp, staggerContainer, viewportOnce } from "@/lib/animations";
 
 const imageMap: Record<string, string> = {
   "data-analytics": dataAnalyticsImg,
@@ -38,10 +38,6 @@ const isRealLink = (href?: string) => Boolean(href && href !== "#");
 const ProjectCard = ({ project }: { project: Project }) => {
   const navigate = useNavigate();
   const [insightMode, setInsightMode] = useState<"innovation" | "security">("innovation");
-  const mouseX = useMotionValue(0.5);
-  const mouseY = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(mouseY, [0, 1], [7, -7]), { stiffness: 220, damping: 24 });
-  const rotateY = useSpring(useTransform(mouseX, [0, 1], [-7, 7]), { stiffness: 220, damping: 24 });
   const imageSrc = resolveProjectImage(project.coverImage ?? project.images[0]);
   const realLiveLink = isRealLink(project.links.live) ? project.links.live : undefined;
   const realRepoLink = isRealLink(project.links.repo) ? project.links.repo : undefined;
@@ -49,24 +45,8 @@ const ProjectCard = ({ project }: { project: Project }) => {
   const securityItems = project.security ?? [];
   const activeInsights = insightMode === "security" ? securityItems : innovationItems;
 
-  const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    mouseX.set((event.clientX - rect.left) / rect.width);
-    mouseY.set((event.clientY - rect.top) / rect.height);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(0.5);
-    mouseY.set(0.5);
-  };
-
   return (
-    <motion.article
-      variants={cardReveal}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-      whileHover={{ y: -8 }}
+    <article tabIndex={-1}
       className="project-card group flex h-full flex-col overflow-hidden rounded-2xl"
     >
       {imageSrc && (
@@ -172,11 +152,12 @@ const ProjectCard = ({ project }: { project: Project }) => {
           )}
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 };
 
 const Projects = () => {
+  const gridRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<ProjectFilter>("All");
@@ -258,14 +239,21 @@ const Projects = () => {
             </div>
           </motion.div>
 
-          <motion.div variants={staggerContainer} className="mx-auto grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div ref={gridRef} id="project-results" className="mx-auto grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {(expanded || search || filter !== "All" ? filteredProjects : filteredProjects.slice(0, 3)).map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
-          </motion.div>
+          </div>
 
           {!search && filter === "All" && filteredProjects.length > 3 && (
-            <Button variant="outline" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? "Show selected projects" : `View all ${filteredProjects.length} projects`}</Button>
+            <Button variant="outline" aria-controls="project-results" aria-expanded={expanded} onClick={() => {
+              setExpanded(!expanded);
+              if (!expanded) requestAnimationFrame(() => {
+                const firstNewCard = gridRef.current?.querySelectorAll("article")[3];
+                firstNewCard?.focus({ preventScroll: true });
+                firstNewCard?.scrollIntoView({ block: "start", behavior: "instant" });
+              });
+            }}>{expanded ? "Show selected projects" : `View all ${filteredProjects.length} projects`}</Button>
           )}
           {filteredProjects.length === 0 && (
             <motion.div variants={revealUp} className="py-12 text-center">
@@ -281,6 +269,7 @@ const Projects = () => {
 };
 
 export default Projects;
+
 
 
 
