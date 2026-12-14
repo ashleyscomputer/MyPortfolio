@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import dataAnalyticsImg from "@/assets/data-analytics.png";
-import sneakerWebsiteImg from "@/assets/sneaker-website.png";
 import nfcStudentCardImg from "@/assets/nfc-student-card.webp";
 import gbvPanicButtonImg from "@/assets/gbv-panic-button.jpg";
 import studentPortalImg from "@/assets/student-portal.jpg";
@@ -16,7 +15,6 @@ import { cardReveal, revealUp, staggerContainer } from "@/lib/animations";
 
 const imageMap: Record<string, string> = {
   "data-analytics": dataAnalyticsImg,
-  "sneaker-website": sneakerWebsiteImg,
   "nfc-student-card": nfcStudentCardImg,
   "gbv-panic-button": gbvPanicButtonImg,
   "student-portal": studentPortalImg,
@@ -93,7 +91,11 @@ const ProjectDetail = () => {
       </header>
 
       <main>
-        {imageSrc ? (
+        {imageSrc && !project.coverImage ? (
+          <a href={imageSrc} target="_blank" rel="noreferrer" className="block bg-black/30">
+            <img src={imageSrc} alt={`${project.title} landing page`} className="mx-auto max-h-[70svh] w-full object-contain" />
+          </a>
+        ) : imageSrc ? (
           <div className="relative h-[360px] overflow-hidden bg-muted md:h-[460px]">
             <img src={imageSrc} alt={`${project.title} preview`} className="h-full w-full object-cover opacity-85" />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent" />

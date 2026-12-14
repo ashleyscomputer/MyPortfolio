@@ -178,13 +178,12 @@ export const projects: Project[] = [
     ],
     impact:
       "Shows full-stack product thinking: polished storefront UX, checkout planning, and operational admin features in one project.",
-    coverImage: "/assets/project-covers/kickstreet-cover.png",
     coverLabel: "Security-minded commerce",
     links: {
       live: "https://kick-street.vercel.app",
       repo: "https://github.com/ashleyscomputer/KickStreet",
     },
-    images: ["/assets/project-covers/kickstreet-desktop.webp", "/assets/project-covers/kickstreet-mobile.webp", "sneaker-website"],
+    images: ["/assets/project-covers/kickstreet-desktop.webp"],
   },
   {
     slug: "nfc-student-card",

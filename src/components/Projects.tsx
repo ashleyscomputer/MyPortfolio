@@ -8,7 +8,6 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { useNavigate } from "react-router-dom";
 import dataAnalyticsImg from "@/assets/data-analytics.png";
-import sneakerWebsiteImg from "@/assets/sneaker-website.png";
 import nfcStudentCardImg from "@/assets/nfc-student-card.webp";
 import gbvPanicButtonImg from "@/assets/gbv-panic-button.jpg";
 import studentPortalImg from "@/assets/student-portal.jpg";
@@ -16,7 +15,6 @@ import { revealUp, staggerContainer, viewportOnce } from "@/lib/animations";
 
 const imageMap: Record<string, string> = {
   "data-analytics": dataAnalyticsImg,
-  "sneaker-website": sneakerWebsiteImg,
   "nfc-student-card": nfcStudentCardImg,
   "gbv-panic-button": gbvPanicButtonImg,
   "student-portal": studentPortalImg,
