@@ -1,5 +1,4 @@
-import { useEffect, useRef } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import BookingStory from "./BookingStory";
 import { Github, Linkedin, Mail, Phone, ShieldCheck } from "lucide-react";
 import QuoteRequest from "./QuoteRequest";
 
@@ -37,20 +36,6 @@ const contactItems = [
 ];
 
 const Contact = () => {
-  const film = useRef<HTMLVideoElement>(null);
-  const visible = useInView(film, { amount: 0.45 });
-  const reduced = useReducedMotion();
-
-  useEffect(() => {
-    const video = film.current;
-    if (!video) return;
-    if (visible && !reduced && !video.ended) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  }, [visible, reduced]);
-
   return (
     <section id="contact" className="scroll-mt-16 py-10 sm:py-14">
       <div className="mx-auto max-w-6xl px-6">
@@ -60,10 +45,7 @@ const Contact = () => {
             <p className="text-muted-foreground">Tell me about your app or website.</p>
             <QuoteRequest />
           </div>
-          <video ref={film} muted playsInline controls preload="none"
-            className="aspect-[15/8] w-full rounded-lg border border-white/10"
-            aria-label="Example conversation about building an online booking calendar"
-            poster="/assets/booking-chat.webp" src="/assets/booking-chat.webm" />
+          <BookingStory />
         </div>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-4">
           {contactItems.map(({ label, href, icon: Icon, value }) => (
@@ -79,3 +61,4 @@ const Contact = () => {
 };
 
 export default Contact;
+
