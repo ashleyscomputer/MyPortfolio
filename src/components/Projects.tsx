@@ -1,6 +1,6 @@
 import { useMemo, useState, type MouseEvent } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { BrainCircuit, DatabaseZap, ExternalLink, FileText, Github, Search, ShieldCheck, Sparkles } from "lucide-react";
+import { BrainCircuit, ExternalLink, FileText, Github, Search, ShieldCheck, Sparkles } from "lucide-react";
 import { projects, type Project } from "@/data/projects";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
@@ -42,7 +42,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
   const mouseY = useMotionValue(0.5);
   const rotateX = useSpring(useTransform(mouseY, [0, 1], [7, -7]), { stiffness: 220, damping: 24 });
   const rotateY = useSpring(useTransform(mouseX, [0, 1], [-7, 7]), { stiffness: 220, damping: 24 });
-  const imageSrc = resolveProjectImage(project.coverImage ?? project.images[0]);
+  const imageSrc = resolveProjectImage(project.galleryImage ?? project.coverImage ?? project.images[0]);
   const realLiveLink = isRealLink(project.links.live) ? project.links.live : undefined;
   const realRepoLink = isRealLink(project.links.repo) ? project.links.repo : undefined;
   const innovationItems = project.innovation ?? [];
@@ -69,37 +69,14 @@ const ProjectCard = ({ project }: { project: Project }) => {
       whileHover={{ y: -8 }}
       className="project-card group flex h-full flex-col overflow-hidden rounded-2xl"
     >
-      {imageSrc ? (
-        <div className="relative aspect-video overflow-hidden border-b border-white/10 bg-muted">
-          <img
-            loading="lazy" decoding="async" src={imageSrc}
-            alt={`${project.title} preview`}
-            className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/85 via-transparent to-transparent" />
-          <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-            <Badge variant="outline" className="border-white/15 bg-background/65 text-cyan-100 backdrop-blur">
-              {project.coverLabel ?? project.category}
-            </Badge>
-          </div>
-          {project.impact && (
-            <div className="absolute bottom-4 left-4 right-4 hidden rounded-2xl border border-white/10 bg-background/65 p-3 text-xs leading-5 text-foreground/85 shadow-[0_0_30px_rgba(34,211,238,0.12)] backdrop-blur md:block">
-              {project.impact}
-            </div>
-          )}
-        </div>
-      ) : (
-        <div className="relative aspect-video overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_20%_20%,rgba(34,211,238,0.22),transparent_30%),linear-gradient(135deg,rgba(168,85,247,0.16),rgba(15,23,42,0.9))]">
-          <div className="absolute inset-0 cyber-grid opacity-60" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="rounded-2xl border border-cyan-300/25 bg-background/50 p-5 text-cyan-100 shadow-[0_0_34px_rgba(34,211,238,0.18)] backdrop-blur">
-              <DatabaseZap className="h-10 w-10" />
-            </div>
-          </div>
-        </div>
+      {imageSrc && (
+        <a className="block overflow-hidden border-b border-white/10" href={`/project/${project.slug}`} aria-label={`View ${project.title}`}>
+          <img width="864" height="388" loading="lazy" decoding="async" src={imageSrc}
+            alt={`${project.title} preview`} className="aspect-[864/388] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.025]" />
+        </a>
       )}
 
-      <div className="flex flex-1 flex-col space-y-5 p-6">
+      <div className="flex flex-1 flex-col space-y-3 p-4">
         <div className="space-y-3">
           <div className="flex items-start justify-between gap-3">
             <h3 className="text-xl font-bold leading-tight text-foreground">{project.title}</h3>
@@ -281,7 +258,7 @@ const Projects = () => {
             </div>
           </motion.div>
 
-          <motion.div variants={staggerContainer} className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <motion.div variants={staggerContainer} className="mx-auto grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {(expanded || search || filter !== "All" ? filteredProjects : filteredProjects.slice(0, 3)).map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
@@ -304,5 +281,6 @@ const Projects = () => {
 };
 
 export default Projects;
+
 
 
