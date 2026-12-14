@@ -26,16 +26,16 @@ const Index = () => {
           <ProfileTerminal />
           <div className="profile-list">
             {[
-              { icon: Code2, title: "Skills & interests", content: <Skills /> },
-              { icon: Briefcase, title: "Experience", content: <Experience /> },
-              { icon: Award, title: "Certifications", content: <Certifications /> },
-              { icon: Trophy, title: "Achievements", content: <Achievements /> },
-              { icon: PlayCircle, title: "Hackathon recap", content: <HackathonRecap /> },
-            ].map(({ icon: Icon, title, content }) => (
+              { icon: Code2, title: "Skills & interests", preview: "Linux, databases and more", content: <Skills /> },
+              { icon: Briefcase, title: "Experience", preview: "Follow my career timeline", content: <Experience /> },
+              { icon: Award, title: "Certifications", preview: "CompTIA, Huawei, IBM and Oracle", content: <Certifications /> },
+              { icon: Trophy, title: "Achievements", preview: "Hackathon wins and placements", content: <Achievements /> },
+              { icon: PlayCircle, title: "Hackathon recap", preview: "Watch our Security Summit win", content: <HackathonRecap /> },
+            ].map(({ icon: Icon, title, preview, content }) => (
               <details key={title}>
                 <summary>
                   <Icon className="profile-symbol" aria-hidden="true" />
-                  <span>{title}</span>
+                  <span>{title}<small>{preview}</small></span>
                   <Plus className="profile-arrow" aria-hidden="true" />
                 </summary>
                 {content}

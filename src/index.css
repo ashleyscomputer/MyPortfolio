@@ -607,50 +607,76 @@ main .section-kicker { color: #bbd4c4; letter-spacing: .18em; }
 
 
 .profile-list {
-  background: linear-gradient(145deg, #1b2127, #11161b);
-  border-radius: 24px;
-  border: 1px solid #ffffff14;
-  box-shadow: inset 0 1px #ffffff0a, 0 15px 45px #0002;
-  overflow: hidden;
+  display: grid;
+  gap: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  color: white;
 }
-.profile-list details + details { border-top: 1px solid #ffffff13; }
+.profile-list details {
+  background: #000;
+  border: 1px solid #303030;
+  border-radius: 18px;
+}
 .profile-list summary {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: clamp(12px, 2vw, 20px);
-  padding: clamp(17px, 2.2vw, 25px) clamp(16px, 3vw, 32px);
+  gap: clamp(12px, 2vw, 22px);
+  padding: clamp(16px, 2vw, 23px) clamp(14px, 3vw, 30px);
   cursor: pointer;
   scroll-margin-top: 5rem;
-  font: 550 clamp(1rem, 1.6vw, 1.25rem)/1.3 system-ui, sans-serif;
-  letter-spacing: -.025em;
-  color: #f5f5f7;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  border-radius: inherit;
+  color: white;
+}
+.profile-list summary small {
+  display: block;
+  margin-top: 4px;
+  color: #b8b8b8;
+  font-size: clamp(.78rem, 1.1vw, .9rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -.01em;
 }
 .profile-list summary::-webkit-details-marker { display: none; }
-.profile-list summary:focus-visible { outline: 2px solid #abefe2; outline-offset: -4px; }
-.profile-symbol { color: #c6d1da; stroke-width: 1.6; flex: none; }
+.profile-list summary::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid white;
+  pointer-events: none;
+  clip-path: inset(0 50%);
+}
+.profile-list summary:is(:hover,:focus-visible)::after { clip-path: inset(0); }
+.profile-list summary:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.profile-symbol { color: white; stroke-width: 1.5; flex: none; }
 .profile-arrow {
   margin-left: auto;
   flex: none;
-  width: 31px;
-  height: 31px;
+  width: 30px;
+  height: 30px;
   padding: 6px;
   border-radius: 50%;
-  color: #e7ebee;
-  background: #ffffff17;
+  background: #222;
+  color: white;
 }
-.profile-list summary:is(:hover,:focus-visible) { background: #ffffff08; }
 .profile-list summary:is(:hover,:focus-visible) .profile-arrow,
-.profile-list details[open] .profile-arrow { background: #f5f5f7; color: #15191c; }
+.profile-list details[open] .profile-arrow { background: white; color: black; }
 .profile-list details[open] .profile-arrow path:last-child { opacity: 0; }
 .profile-list details > section {
   border: 0;
-  padding: 0 clamp(16px, 3vw, 32px) 24px;
+  padding: 12px clamp(16px, 3vw, 32px) 24px;
 }
 .profile-list #skills { padding-left: clamp(52px, 7vw, 76px); }
 .profile-list .container { padding-inline: 0; }
 .profile-list h2 { font-size: clamp(1.75rem, 4vw, 3rem); margin-bottom: .75rem; }
 @media (prefers-reduced-motion: no-preference) {
-  .profile-list summary, .profile-arrow, .profile-arrow path { transition: background .2s, color .2s, transform .25s, opacity .2s; }
+  .profile-list summary::after { transition: clip-path .36s cubic-bezier(.2,.7,.3,1); }
+  .profile-arrow, .profile-arrow path { transition: background .2s, color .2s, transform .25s, opacity .2s; }
   .profile-list summary:is(:hover,:focus-visible) .profile-arrow { transform: scale(1.08); }
   .profile-list summary:active .profile-arrow { transform: scale(.94); }
   .profile-list details[open] > section { animation: career-arrive .25s ease-out; }
