@@ -33,15 +33,8 @@ export const achievements: Achievement[] = [
     subtitle: "Annual DIRISA Student Datathon Challenge 2025",
     location: "Cape Town",
     description:
-      "Our team placed 3rd in the Technical Division at the Annual DIRISA Student Datathon Challenge 2025 in Cape Town. We built a data-driven solution using data cleaning, feature engineering, and machine learning to extract meaningful insights from challenge datasets.",
-    tags: [
-      "Data Cleaning",
-      "Feature Engineering",
-      "Machine Learning",
-      "Team Collaboration",
-      "Technical Presentation",
-      "Cape Town",
-    ],
+      "Our team combined telemetry from inside and outside the vehicle to help protect drivers and pedestrians. We used in-cabin data to flag phone use, possible drink-driving and signs of fatigue such as yawning. Outside the vehicle, we looked for pedestrians in the driver’s path.",
+    tags: ["Vehicle Telemetry", "Driver Monitoring", "Pedestrian Detection", "Road Safety"],
     image: "/assets/DirisaHackathon.jpg",
   },
   {
