@@ -515,8 +515,6 @@ main .section-kicker { color: #bbd4c4; letter-spacing: .18em; }
   #hero .glass-panel:hover img { filter: saturate(1); }
 }
 #hero { min-height: auto; padding-block: clamp(7rem,12vh,10rem) 4rem; }
-.film-frame { overflow:hidden; border:1px solid #a0c2c335; background:#090f14; }
-.film-frame video { display:block; width:100%; aspect-ratio:4/3; }
 .profile-index { padding-block:3rem; }
 .profile-index h2 { margin-bottom:1.5rem; }
 .profile-index details { border-top:1px solid #ffffff32; }

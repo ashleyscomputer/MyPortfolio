@@ -1,11 +1,11 @@
 import { ArrowDown, Download, Github, Linkedin, Mail, ShieldCheck } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Button } from "./ui/button";
 
 import { cardReveal, revealUp, staggerContainer } from "@/lib/animations";
 
 const Hero = () => {
-  const reducedMotion = useReducedMotion();
+
   const scrollToProjects = () => {
     document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -100,8 +100,13 @@ const Hero = () => {
             </motion.div>
           </motion.div>
 
-          <motion.div variants={cardReveal} className="film-frame">
-            <video aria-label="Looping sculpture of woven turquoise and copper filaments" controls muted loop playsInline autoPlay={!reducedMotion} preload="metadata" poster="/assets/signal-study.jpg" src="/assets/signal-study.webm" />
+          <motion.div variants={cardReveal} className="mx-auto w-full max-w-sm overflow-hidden border border-white/15">
+            <img src="/assets/Me.jpeg" alt="Ashley Van Rooyen" fetchPriority="high" className="aspect-[4/5] w-full object-cover" />
+            <div className="flex items-center gap-4 bg-[#f4f4f4] px-5 py-3 text-slate-900">
+              <img src="/assets/security-plus-logo.png" alt="" width="68" height="68" />
+              <div><p className="text-base font-semibold">CompTIA Security+</p>
+                <p className="text-sm text-slate-700">Certified September 2026 · SY0-701</p></div>
+            </div>
           </motion.div>
         </div>
       </motion.div>
@@ -121,5 +126,6 @@ const Hero = () => {
 };
 
 export default Hero;
+
 
 
