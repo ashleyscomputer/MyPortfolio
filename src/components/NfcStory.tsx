@@ -28,7 +28,7 @@ export default function NfcStory() {
           <span key={taps}><Check size={17} strokeWidth={3} /> Clocked in at {taps ? new Date().toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit"}) : "08:00"}</span>
         </div>
       </div>
-      <p className="client-message client-feedback">😊 I love how you automated employee clock-ins with NFC. Thanks, Ashley!</p>
+      <p className="client-message client-feedback">Amazing! Thank you, Ashley! 🙏😊</p>
     </div>
   );
 }
