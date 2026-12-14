@@ -42,7 +42,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
   const mouseY = useMotionValue(0.5);
   const rotateX = useSpring(useTransform(mouseY, [0, 1], [7, -7]), { stiffness: 220, damping: 24 });
   const rotateY = useSpring(useTransform(mouseX, [0, 1], [-7, 7]), { stiffness: 220, damping: 24 });
-  const imageSrc = resolveProjectImage(project.galleryImage ?? project.coverImage ?? project.images[0]);
+  const imageSrc = resolveProjectImage(project.coverImage ?? project.images[0]);
   const realLiveLink = isRealLink(project.links.live) ? project.links.live : undefined;
   const realRepoLink = isRealLink(project.links.repo) ? project.links.repo : undefined;
   const innovationItems = project.innovation ?? [];
@@ -72,7 +72,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
       {imageSrc && (
         <a className="block overflow-hidden border-b border-white/10" href={`/project/${project.slug}`} aria-label={`View ${project.title}`}>
           <img width="864" height="388" loading="lazy" decoding="async" src={imageSrc}
-            alt={`${project.title} preview`} className="aspect-[864/388] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.025]" />
+            alt={`${project.title} preview`} className="aspect-[864/388] w-full object-contain bg-black/25 p-2 motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.025]" />
         </a>
       )}
 
@@ -281,6 +281,7 @@ const Projects = () => {
 };
 
 export default Projects;
+
 
 
 

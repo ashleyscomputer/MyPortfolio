@@ -20,7 +20,6 @@ export type Project = {
     repo?: string;
     demo?: string;
   };
-  galleryImage?: string;
   images: string[];
 };
 
@@ -83,7 +82,6 @@ export const projects: Project[] = [
     impact:
       "Turns credit-risk modelling evidence into an explainable workflow for model review and lending decision support.",
     coverImage: "/assets/project-covers/dataquest-cover.png",
-    galleryImage: "/assets/project-covers/dataquest-gallery.webp",
     coverLabel: "FNB DataQuest 2026 Honourable Mention",
     links: {},
     images: ["/assets/DataQuest.png"],
@@ -126,7 +124,6 @@ export const projects: Project[] = [
     impact:
       "Helps users pause, inspect suspicious content, and understand the warning signs behind common online scams before taking action.",
     coverImage: "/assets/project-covers/scamguard-cover.jpg",
-    galleryImage: "/assets/project-covers/scamguard-gallery.webp",
     coverLabel: "GIGO cybersecurity project",
     links: {},
     images: ["/assets/project-covers/scamguard-cover.jpg"],
@@ -171,7 +168,6 @@ export const projects: Project[] = [
     impact:
       "Shows full-stack product thinking: polished storefront UX, checkout planning, and operational admin features in one project.",
     coverImage: "/assets/project-covers/kickstreet-cover.png",
-    galleryImage: "/assets/project-covers/kickstreet-gallery.webp",
     coverLabel: "Security-minded commerce",
     links: {
       live: "#",
@@ -217,7 +213,6 @@ export const projects: Project[] = [
     impact:
       "Demonstrates how identity, mobile UX, and backend data can support a real campus process.",
     coverImage: "/assets/project-covers/nfc-card-cover.png",
-    galleryImage: "/assets/project-covers/nfc-card-gallery.webp",
     coverLabel: "NFC identity system",
     links: {
       demo: "#",
@@ -262,7 +257,6 @@ export const projects: Project[] = [
     impact:
       "Shows practical backend development for education workflows where access control and reporting matter.",
     coverImage: "/assets/project-covers/student-portal-cover.png",
-    galleryImage: "/assets/project-covers/student-portal-gallery.webp",
     coverLabel: "Django academic portal",
     links: {
       repo: "#",
@@ -306,7 +300,6 @@ export const projects: Project[] = [
     impact:
       "Turns raw economic indicators into a more readable analysis workflow for trend exploration and reporting.",
     coverImage: "/assets/project-covers/analytics-cover.png",
-    galleryImage: "/assets/project-covers/analytics-gallery.webp",
     coverLabel: "Analytics dashboard",
     links: {
       demo: "#",
@@ -351,7 +344,6 @@ export const projects: Project[] = [
     impact:
       "Shows security thinking applied to a human safety problem where privacy, speed, and usability are all critical.",
     coverImage: "/assets/project-covers/gbv-cover.png",
-    galleryImage: "/assets/project-covers/gbv-gallery.webp",
     coverLabel: "Security hackathon winner",
     links: {
       repo: "#",
@@ -359,4 +351,3 @@ export const projects: Project[] = [
     images: ["gbv-panic-button"],
   },
 ];
-
