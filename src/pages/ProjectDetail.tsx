@@ -161,7 +161,7 @@ const ProjectDetail = () => {
             <motion.div variants={cardReveal}>
               <Card className="glass-panel rounded-2xl">
                 <CardContent className="space-y-4 p-6">
-                  <h2 className="text-xl font-bold">Tech Stack</h2>
+                  <h2 className="text-xl font-bold">Built with</h2>
                   <div className="flex flex-wrap gap-2">
                     {project.tech.map((tech) => (
                       <Badge key={tech} variant="secondary" className="skill-badge">
@@ -174,7 +174,7 @@ const ProjectDetail = () => {
             </motion.div>
 
             <motion.div variants={revealUp} className="space-y-4">
-              <h2 className="text-2xl font-bold">Overview</h2>
+              <h2 className="text-2xl font-bold">The idea behind it</h2>
               <p className="leading-8 text-muted-foreground">{project.description}</p>
             </motion.div>
 
@@ -227,7 +227,7 @@ const ProjectDetail = () => {
             )}
 
             <motion.div variants={revealUp} className="space-y-4">
-              <h2 className="text-2xl font-bold">Key Features & Achievements</h2>
+              <h2 className="text-2xl font-bold">What it does</h2>
               <ul className="space-y-3">
                 {project.highlights.map((highlight) => (
                   <li key={highlight} className="flex items-start gap-3">
@@ -240,7 +240,7 @@ const ProjectDetail = () => {
 
             {galleryImages.length > 0 && (
               <motion.div variants={revealUp} className="space-y-4">
-                <h2 className="text-2xl font-bold">Project Screens</h2>
+                <h2 className="text-2xl font-bold">A closer look</h2>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {galleryImages.map((img, index) => {
                     const galleryImage = resolveProjectImage(img);

@@ -3,12 +3,12 @@ import { earlierRoles, experiences } from "@/data/experience";
 export default function Experience() {
   return (
     <section id="experience" aria-label="Work experience" className="py-5">
-      <ol className="space-y-6 border-l border-cyan-200/25">
-        {experiences.map(({ title, company, period, description, link }) => (
-          <li key={company} className="relative grid gap-1 pl-5 md:grid-cols-[13rem_1fr] md:gap-6">
-            <span className="absolute -left-1 top-2 h-2 w-2 rounded-full bg-cyan-200" />
+      <ol className="career-path">
+        {experiences.map(({ title, company, period, description, link }, index) => (
+          <li key={company} style={{ animationDelay: `${index * 260}ms` }} className="relative grid gap-2 pl-6 md:grid-cols-[13rem_1fr] md:gap-6">
+            <span className="career-dot" />
             <p className="text-sm leading-6 text-cyan-100">{period}</p>
-            <div>
+            <div className="career-entry">
               <h3 className="text-lg font-semibold leading-6">{title}</h3>
               <p className="text-sm leading-6 text-slate-200">{company}</p>
               {description && <p className="mt-1 max-w-prose text-sm leading-6 text-muted-foreground">{description}</p>}

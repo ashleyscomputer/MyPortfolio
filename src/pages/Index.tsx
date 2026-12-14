@@ -1,3 +1,4 @@
+import ProfileTerminal from "@/components/ProfileTerminal";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -21,13 +22,23 @@ const Index = () => {
         <Contact />
         <Projects />
         <section id="profile" className="profile-index mx-auto max-w-6xl scroll-mt-16 px-6">
-          <h2>Profile &amp; credentials</h2>
+          <h2>Behind the code</h2>
+          <ProfileTerminal />
           {[
-            ["About Ashley", <About />], ["Skills & interests", <Skills />],
-            ["Experience", <Experience />], ["Certifications", <Certifications />],
-            ["Achievements", <Achievements />], ["Hackathon recap", <HackathonRecap />],
-          ].map(([title, content]) => (
-            <details key={String(title)}><summary>{title}</summary>{content}</details>
+            { title: "About Ashley", caption: "From Kimberley to ICT", content: <About /> },
+            { title: "Skills & interests", caption: "What I’m building and learning", content: <Skills /> },
+            { title: "Experience", caption: "From fieldwork to IT", content: <Experience /> },
+            { title: "Certifications", caption: "From networking to Security+", content: <Certifications /> },
+            { title: "Achievements", caption: "Where my teams placed", content: <Achievements /> },
+            { title: "Hackathon recap", caption: "Inside our Security Summit win", content: <HackathonRecap /> },
+          ].map(({ title, caption, content }) => (
+            <details key={title}>
+              <summary>
+                <span>{title}</span>
+                <span className="text-sm text-muted-foreground">{caption}</span>
+              </summary>
+              {content}
+            </details>
           ))}
         </section>
 

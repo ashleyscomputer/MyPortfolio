@@ -19,11 +19,7 @@ const Achievements = () => {
           className="space-y-8 sm:space-y-10 lg:space-y-12"
         >
           <motion.div variants={revealUp} className="mx-auto max-w-3xl text-center">
-            <p className="section-kicker">Wins & Signals</p>
-            <h2 className="text-4xl font-black md:text-5xl">Achievements & Hackathons</h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Competitive proof, practical teamwork, and data/security work done outside the comfort zone.
-            </p>
+            <h2>Hackathons & datathons</h2>
           </motion.div>
 
           <motion.div variants={staggerContainer} className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">

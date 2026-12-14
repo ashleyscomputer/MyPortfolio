@@ -19,11 +19,7 @@ const Certifications = () => {
           className="space-y-8 sm:space-y-10 lg:space-y-12"
         >
           <motion.div variants={revealUp} className="mx-auto max-w-3xl text-center">
-            <p className="section-kicker">Credentials</p>
-            <h2 className="text-4xl font-black md:text-5xl">Certifications</h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Verified learning across networking, cybersecurity fundamentals, and cloud AI.
-            </p>
+            <h2>Credentials I’ve earned</h2>
           </motion.div>
 
           <article className="credential">
