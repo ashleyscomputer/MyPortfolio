@@ -91,7 +91,7 @@ const Projects = () => {
   const [filter, setFilter] = useState<ProjectFilter>("All");
 
   const filteredProjects = useMemo(() => {
-    const query = search.toLowerCase();
+    const query = search.trim().toLowerCase();
 
     return projects.filter((project) => {
       const searchableText = [
@@ -119,6 +119,11 @@ const Projects = () => {
     });
   }, [search, filter]);
 
+  const showDrift = filteredProjects.some(project => project.slug === "drift-car-rental");
+  const gallery = filteredProjects.filter(project => project.slug !== "drift-car-rental");
+  const browsingAll = !search.trim() && filter === "All";
+  const visibleCards = browsingAll && !expanded ? gallery.slice(0, 3) : gallery;
+
   return (
     <section id="projects" className="relative py-10 sm:py-12">
       <div className="container mx-auto px-6">
@@ -134,8 +139,6 @@ const Projects = () => {
             <h2 className="text-4xl font-black md:text-5xl">Selected projects</h2>
 
           </motion.div>
-
-          <DriftReveal />
 
           <motion.div variants={revealUp} className="glass-panel mx-auto max-w-5xl rounded-2xl p-4 md:p-5">
             <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-center">
@@ -167,13 +170,15 @@ const Projects = () => {
             </div>
           </motion.div>
 
+          {showDrift && <DriftReveal />}
+
           <div ref={gridRef} id="project-results" className="mx-auto grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {(expanded || search || filter !== "All" ? filteredProjects : filteredProjects.slice(0, 3)).map((project) => (
+            {visibleCards.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
 
-          {!search && filter === "All" && filteredProjects.length > 3 && (
+          {browsingAll && gallery.length > 3 && (
             <Button variant="outline" aria-controls="project-results" aria-expanded={expanded} onClick={() => {
               setExpanded(!expanded);
               if (!expanded) requestAnimationFrame(() => {
@@ -181,7 +186,7 @@ const Projects = () => {
                 firstNewCard?.focus({ preventScroll: true });
                 firstNewCard?.scrollIntoView({ block: "start", behavior: "instant" });
               });
-            }}>{expanded ? "Show selected projects" : `View all ${filteredProjects.length} projects`}</Button>
+            }}>{expanded ? "Show selected projects" : `Show ${gallery.length - 3} more projects`}</Button>
           )}
           {filteredProjects.length === 0 && (
             <motion.div variants={revealUp} className="py-12 text-center">
