@@ -520,3 +520,14 @@ main .section-kicker { color: #bbd4c4; letter-spacing: .18em; }
 .profile-index details { border-top:1px solid #ffffff32; }
 .profile-index summary { cursor:pointer; padding:1rem .25rem; font-size:1.15rem; }
 .profile-index summary:hover { color:#a9ddc9; }
+.credential .plaque-stage { display:grid; place-items:center; padding:0; aspect-ratio:1; perspective:1000px; background:radial-gradient(ellipse at 35% 28%,#36404b,#10151c 75%); overflow:hidden; }
+.plaque { width:58%; aspect-ratio: .78; position:relative; transform-style:preserve-3d; animation:credential-turn 12s linear infinite; }
+.plaque-edge,.plaque-face { position:absolute; inset:0; clip-path:polygon(8% 0,92% 0,100% 6%,100% 94%,92% 100%,8% 100%,0 94%,0 6%); }
+.plaque-edge { background:linear-gradient(120deg,#dae0e6,#444c54 42%,#c03a41 55%,#788491); }
+.plaque-face { display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:10% 5%; color:#20262c; background:white; border:3px solid #9da7af; backface-visibility:hidden; transform:translateZ(4.5px); }
+.credential .plaque-face img { width:78%; }
+.plaque-face small { font:600 clamp(.55rem,1vw,.8rem) monospace; letter-spacing:.1em; }
+.plaque-face span { font:500 clamp(.7rem,1.25vw,1rem)/1.4 system-ui; }
+.plaque-back { transform:rotateY(180deg) translateZ(4.5px); align-items:flex-start; padding-inline:12%; background:#f4f4f4; }
+.plaque-back strong { font:500 clamp(1.7rem,4vw,4rem)/1 Georgia,serif; letter-spacing:-.06em; }
+@keyframes credential-turn { from { transform:rotateZ(-5deg) rotateX(7deg) rotateY(-16deg); } to { transform:rotateZ(-5deg) rotateX(7deg) rotateY(344deg); } }

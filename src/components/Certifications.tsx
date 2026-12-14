@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { cardReveal, revealUp, staggerContainer, viewportOnce } from "@/lib/animations";
 
 const Certifications = () => {
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   return (
     <section id="certifications" className="relative py-12 sm:py-16 lg:py-20">
       <div className="container mx-auto px-6">
@@ -27,11 +27,16 @@ const Certifications = () => {
           </motion.div>
 
           <article className="credential">
-            <img width="680" height="680" loading="lazy" src={playing ? "/assets/security-plus-turntable.webp" : "/assets/security-plus-poster.jpg"} alt="Two-sided CompTIA Security+ credential for Ashley Van Rooyen" />
-            <div><p className="section-kicker">CompTIA · SY0-701</p><h3>Security+</h3>
-              <p>Certified 30 September 2026<br />Valid through 30 September 2029</p>
-              <button type="button" aria-pressed={playing} onClick={() => setPlaying(!playing)}>{playing ? "Stop rotation" : "Play rotation"}</button>
-              <a href="/assets/security-plus.glb" download>Download 3D model ↓</a>
+            <div className="plaque-stage" role="img" aria-label="Rotating two-sided CompTIA Security+ plaque for Ashley Van Rooyen">
+              <div className="plaque" style={{ animationPlayState: playing ? "running" : "paused" }} aria-hidden="true">
+                {Array.from({ length: 9 }, (_, i) => <i key={i} className="plaque-edge" style={{ transform: `translateZ(${i - 4}px)` }} />)}
+                <div className="plaque-face"><small>ASHLEY VAN ROOYEN</small><img src="/assets/security-plus.svg" alt="" loading="lazy" /><span>CompTIA Security+</span></div>
+                <div className="plaque-face plaque-back"><small>ASHLEY VAN ROOYEN</small><strong>Security+</strong><span>Obtained<br />30 September 2026</span><span>Expires<br />30 September 2029</span></div>
+              </div>
+            </div>
+            <div><h3>CompTIA Security+</h3>
+              <p>Obtained <time dateTime="2026-09-30">30 September 2026</time><br />Expires <time dateTime="2029-09-30">30 September 2029</time></p>
+              <button type="button" onClick={() => setPlaying(!playing)}>{playing ? "Pause rotation" : "Resume rotation"}</button>
             </div>
           </article>
           <motion.div variants={staggerContainer} className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
@@ -69,4 +74,5 @@ const Certifications = () => {
 };
 
 export default Certifications;
+
 

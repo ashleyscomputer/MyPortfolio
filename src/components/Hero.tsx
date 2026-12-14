@@ -103,9 +103,9 @@ const Hero = () => {
           <motion.div variants={cardReveal} className="mx-auto w-full max-w-sm overflow-hidden border border-white/15">
             <img src="/assets/Me.jpeg" alt="Ashley Van Rooyen" fetchPriority="high" className="aspect-[4/5] w-full object-cover" />
             <div className="flex items-center gap-4 bg-[#f4f4f4] px-5 py-3 text-slate-900">
-              <img src="/assets/security-plus-logo.png" alt="" width="68" height="68" />
+              <img src="/assets/security-plus.svg" alt="" width="68" height="68" />
               <div><p className="text-base font-semibold">CompTIA Security+</p>
-                <p className="text-sm text-slate-700">Certified September 2026 · SY0-701</p></div>
+                <p className="text-sm text-slate-700">Obtained 30 September 2026<br />Expires 30 September 2029</p></div>
             </div>
           </motion.div>
         </div>
@@ -126,6 +126,7 @@ const Hero = () => {
 };
 
 export default Hero;
+
 
 
 
