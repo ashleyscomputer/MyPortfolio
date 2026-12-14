@@ -3,7 +3,6 @@ import { ArrowRight, Terminal } from "lucide-react";
 
 const commands = [
   { name: "whoami", text: "I’m Ashley Van Rooyen, an ICT graduate from Kimberley. I’m an ICT intern at the Department of Education, and I build full-stack apps. I’m passionate about cybersecurity, especially how to recognise scams and protect the people using my software." },
-  { name: "skills", text: "I enjoy Linux, SQL, web development and cybersecurity. I’m also exploring how machine learning models make predictions.", target: "skills" },
   { name: "experience", text: "Opening my work timeline…", target: "experience" },
   { name: "projects", text: "Opening my project gallery…", target: "projects" },
   { name: "contact", text: "Let’s talk about your idea.", target: "contact" },
@@ -23,7 +22,7 @@ export default function ProfileTerminal() {
     }
     const command = commands.find(item => item.name === value);
     if (!command) {
-      setAnswer("Try whoami, skills, experience, projects, contact or clear.");
+      setAnswer("Try whoami, experience, projects, contact or clear.");
       return;
     }
     setAnswer(command.text);

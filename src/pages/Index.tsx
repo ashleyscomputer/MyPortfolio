@@ -1,8 +1,7 @@
-import { Plus, Award, Briefcase, Code2, PlayCircle, Trophy } from "lucide-react";
+import { Plus, Award, Briefcase, PlayCircle, Trophy } from "lucide-react";
 import ProfileTerminal from "@/components/ProfileTerminal";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Achievements from "@/components/Achievements";
 import HackathonRecap from "@/components/HackathonRecap";
@@ -26,7 +25,6 @@ const Index = () => {
           <ProfileTerminal />
           <div className="profile-list">
             {[
-              { icon: Code2, title: "Skills & interests", preview: "Linux, databases and more", content: <Skills /> },
               { icon: Briefcase, title: "Experience", preview: "Follow my career timeline", content: <Experience /> },
               { icon: Award, title: "Certifications", preview: "CompTIA, Huawei, IBM and Oracle", content: <Certifications /> },
               { icon: Trophy, title: "Achievements", preview: "Hackathon wins and placements", content: <Achievements /> },
