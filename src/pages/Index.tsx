@@ -18,6 +18,7 @@ const Index = () => {
       <Navbar />
       <main className="relative z-10">
         <Hero />
+        <Contact />
         <Projects />
         <section id="profile" className="profile-index container mx-auto px-6">
           <h2>Profile &amp; credentials</h2>
@@ -29,7 +30,7 @@ const Index = () => {
             <details key={String(title)}><summary>{title}</summary>{content}</details>
           ))}
         </section>
-        <Contact />
+
       </main>
       <Footer />
     </div></MotionConfig>
@@ -37,5 +38,6 @@ const Index = () => {
 };
 
 export default Index;
+
 
 

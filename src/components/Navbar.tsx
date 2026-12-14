@@ -7,9 +7,10 @@ const Navbar = () => {
 
   const navItems = [
     { label: "Home", href: "#hero" },
+    { label: "Contact", href: "#contact" },
     { label: "Projects", href: "#projects" },
     { label: "Profile", href: "#profile" },
-    { label: "Contact", href: "#contact" },
+
   ];
 
   const scrollToSection = (href: string) => {
@@ -82,4 +83,5 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
 

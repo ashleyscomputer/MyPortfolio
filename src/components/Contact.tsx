@@ -1,4 +1,4 @@
-import BookingStory from "./BookingStory";
+import NfcStory from "./NfcStory";
 import { Github, Linkedin, Mail, Phone, ShieldCheck } from "lucide-react";
 import QuoteRequest from "./QuoteRequest";
 
@@ -45,7 +45,7 @@ const Contact = () => {
             <p className="text-muted-foreground">Tell me about your app or website.</p>
             <QuoteRequest />
           </div>
-          <BookingStory />
+          <NfcStory />
         </div>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-4">
           {contactItems.map(({ label, href, icon: Icon, value }) => (
@@ -61,4 +61,5 @@ const Contact = () => {
 };
 
 export default Contact;
+
 
