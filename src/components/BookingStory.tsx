@@ -35,6 +35,8 @@ export default function BookingStory() {
         </div>
       </div>
       <p className="delivery-note"><CheckCheck size={16} /> App delivered</p>
+      <p className="client-message client-feedback">Love it! My clients can book in two taps.</p>
     </div>
   );
 }
+

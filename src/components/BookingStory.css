@@ -71,5 +71,7 @@
   .arrived .demo-times button:nth-child(3) { animation-delay: 3.1s; }
   .arrived .demo-result { animation: message-in .35s 3.55s both; }
   .arrived .delivery-note { animation: message-in .35s 4s both; }
+  .arrived .client-feedback { animation: message-in .4s 4.6s both; }
   .booking-story:focus-within * { animation: none !important; }
 }
+
