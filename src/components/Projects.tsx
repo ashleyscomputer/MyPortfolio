@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { BrainCircuit, ExternalLink, FileText, Github, Search } from "lucide-react";
+import DriftReveal from "./DriftReveal";
 import { projects, type Project } from "@/data/projects";
 
 import { Button } from "./ui/button";
@@ -134,6 +135,7 @@ const Projects = () => {
 
           </motion.div>
 
+          <DriftReveal />
 
           <motion.div variants={revealUp} className="glass-panel mx-auto max-w-5xl rounded-2xl p-4 md:p-5">
             <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-center">
