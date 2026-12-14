@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { projects } from "@/data/projects";
 import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import dataAnalyticsImg from "@/assets/data-analytics.png";
 import nfcStudentCardImg from "@/assets/nfc-student-card.webp";
@@ -119,19 +118,7 @@ const ProjectDetail = () => {
         >
           <div className="mx-auto max-w-4xl space-y-8">
             <motion.div variants={revealUp} className="space-y-5">
-              <div className="flex flex-wrap items-center gap-3">
-                <Badge variant="outline" className="border-cyan-300/30 bg-cyan-300/10 text-cyan-100">
-                  {project.category}
-                </Badge>
-                {project.coverLabel && (
-                  <Badge variant="outline" className="border-white/15 bg-white/5 text-foreground/85">
-                    {project.coverLabel}
-                  </Badge>
-                )}
-                <span className="text-muted-foreground">{project.year}</span>
-                <span className="text-muted-foreground">/</span>
-                <span className="text-muted-foreground">{project.role}</span>
-              </div>
+              <p className="text-sm text-muted-foreground">{project.year} · {project.role}</p>
               <h1 className="text-balance text-4xl font-black md:text-6xl">{project.title}</h1>
               <p className="text-xl leading-8 text-muted-foreground">{project.summary}</p>
               {project.impact && (
@@ -160,20 +147,9 @@ const ProjectDetail = () => {
               </div>
             </motion.div>
 
-            <motion.div variants={cardReveal}>
-              <Card className="glass-panel rounded-2xl">
-                <CardContent className="space-y-4 p-6">
-                  <h2 className="text-xl font-bold">Built with</h2>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech) => (
-                      <Badge key={tech} variant="secondary" className="skill-badge">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+            <motion.p variants={revealUp} className="text-sm leading-6 text-muted-foreground">
+              <strong className="text-foreground">Built with</strong> {project.tech.join(", ")}
+            </motion.p>
 
             <motion.div variants={revealUp} className="space-y-4">
               <h2 className="text-2xl font-bold">The idea behind it</h2>

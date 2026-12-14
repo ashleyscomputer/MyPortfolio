@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Award, MapPin, Medal, Trophy } from "lucide-react";
 import { achievements } from "@/data/achievements";
-import { Badge } from "./ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { cardReveal, revealUp, staggerContainer, viewportOnce } from "@/lib/animations";
 
@@ -56,15 +55,8 @@ const Achievements = () => {
                       </div>
                     </CardHeader>
 
-                    <CardContent className="space-y-5">
+                    <CardContent>
                       <p className="leading-7 text-muted-foreground">{achievement.description}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {achievement.tags.map((tag) => (
-                          <Badge key={tag} variant="secondary" className="skill-badge">
-                            {tag}
-                          </Badge>
-                        ))}
-                      </div>
                     </CardContent>
                   </Card>
                 </motion.div>
