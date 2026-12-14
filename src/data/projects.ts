@@ -32,7 +32,7 @@ export const projects: Project[] = [
     role: "Full-stack development",
     year: "2026",
     category: "Web",
-    tech: ["Vehicle catalogue", "Booking calendar", "Admin dashboard"],
+    tech: ["React", "Vite", "Node.js"],
     highlights: ["Browse 70 vehicles by type, price and availability", "Choose rental extras and see a booking total", "Manage reservations through calendar and table views"],
     coverImage: "/assets/project-covers/drift-original.webp",
     images: ["/assets/project-covers/drift-desktop.webp", "/assets/project-covers/drift-mobile.webp"],
@@ -365,3 +365,4 @@ export const projects: Project[] = [
     images: ["gbv-panic-button"],
   },
 ];
+
