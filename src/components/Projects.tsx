@@ -72,7 +72,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
       {imageSrc ? (
         <div className="relative aspect-video overflow-hidden border-b border-white/10 bg-muted">
           <img
-            src={imageSrc}
+            loading="lazy" decoding="async" src={imageSrc}
             alt={`${project.title} preview`}
             className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
           />
@@ -244,7 +244,7 @@ const Projects = () => {
         >
           <motion.div variants={revealUp} className="mx-auto max-w-3xl text-center">
             <p className="section-kicker">Featured Work</p>
-            <h2 className="text-4xl font-black md:text-5xl">Featured Projects</h2>
+            <h2 className="text-4xl font-black md:text-5xl">Selected projects</h2>
             <p className="mt-4 text-lg text-muted-foreground">
               Real apps, data dashboards, student systems, and security-minded builds with practical outcomes.
             </p>
@@ -300,3 +300,4 @@ const Projects = () => {
 };
 
 export default Projects;
+

@@ -9,18 +9,19 @@ import Certifications from "@/components/Certifications";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import CyberBackground from "@/components/CyberBackground";
+import { MotionConfig } from "framer-motion";
 
 const Index = () => {
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-background">
-      <CyberBackground />
+    <MotionConfig reducedMotion="user"><div className="relative min-h-screen overflow-x-clip bg-background">
+
       <Navbar />
       <main className="relative z-10">
         <Hero />
+        <Projects />
         <Skills />
         <About />
-        <Projects />
+
         <Achievements />
         <HackathonRecap />
         <Experience />
@@ -28,8 +29,9 @@ const Index = () => {
         <Contact />
       </main>
       <Footer />
-    </div>
+    </div></MotionConfig>
   );
 };
 
 export default Index;
+

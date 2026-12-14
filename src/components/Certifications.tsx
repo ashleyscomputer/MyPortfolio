@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Award, BadgeCheck } from "lucide-react";
 import { certifications } from "@/data/certifications";
@@ -6,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { cardReveal, revealUp, staggerContainer, viewportOnce } from "@/lib/animations";
 
 const Certifications = () => {
+  const [playing, setPlaying] = useState(false);
   return (
     <section id="certifications" className="relative py-12 sm:py-16 lg:py-20">
       <div className="container mx-auto px-6">
@@ -24,6 +26,14 @@ const Certifications = () => {
             </p>
           </motion.div>
 
+          <article className="credential">
+            <img width="680" height="680" loading="lazy" src={playing ? "/assets/security-plus-turntable.webp" : "/assets/security-plus-poster.jpg"} alt="Two-sided CompTIA Security+ credential for Ashley Van Rooyen" />
+            <div><p className="section-kicker">CompTIA · SY0-701</p><h3>Security+</h3>
+              <p>Certified 30 September 2026<br />Valid through 30 September 2029</p>
+              <button type="button" aria-pressed={playing} onClick={() => setPlaying(!playing)}>{playing ? "Stop rotation" : "Play rotation"}</button>
+              <a href="/assets/security-plus.glb" download>Download 3D model ↓</a>
+            </div>
+          </article>
           <motion.div variants={staggerContainer} className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
             {certifications.map((cert) => (
               <motion.div key={cert.title} variants={cardReveal} whileHover={{ y: -6, scale: 1.01 }}>
@@ -59,3 +69,4 @@ const Certifications = () => {
 };
 
 export default Certifications;
+

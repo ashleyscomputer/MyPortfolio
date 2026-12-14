@@ -1,7 +1,7 @@
 import { ArrowDown, Download, Github, Linkedin, Mail, ShieldCheck, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "./ui/button";
-import heroImage from "@/assets/ashley-hero.jpg";
+
 import { cardReveal, revealUp, staggerContainer } from "@/lib/animations";
 
 const Hero = () => {
@@ -11,13 +11,6 @@ const Hero = () => {
 
   return (
     <section id="hero" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden pb-16 pt-24 sm:pt-28 lg:min-h-screen lg:pb-0">
-      <div className="absolute inset-0 z-0">
-        <img src={heroImage} alt="Cyber/data themed background" className="h-full w-full object-cover opacity-[0.13]" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,hsl(var(--background)/0.94)_0%,hsl(var(--background)/0.74)_48%,hsl(var(--background)/0.9)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,hsl(var(--background))_92%)]" />
-        <div className="hero-code-rain absolute inset-y-0 right-0 w-1/2 opacity-30" />
-      </div>
-
       <motion.div
         variants={staggerContainer}
         initial="hidden"
@@ -39,10 +32,10 @@ const Hero = () => {
                 Ashley Van Rooyen
               </h1>
               <p className="text-balance text-xl font-semibold text-cyan-100 md:text-2xl">
-                ICT Student | Full-Stack Developer | Data & AI Enthusiast
+                ICT student &amp; full-stack developer
               </p>
               <p className="text-balance text-xl font-bold text-cyan-200 md:text-2xl">
-                Aspiring Penetration Tester & Cybersecurity Enthusiast
+                Data, AI &amp; cybersecurity
               </p>
             </motion.div>
 
@@ -145,3 +138,4 @@ const Hero = () => {
 };
 
 export default Hero;
+
