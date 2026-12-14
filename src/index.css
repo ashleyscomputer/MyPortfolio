@@ -532,3 +532,7 @@ main .section-kicker { color: #bbd4c4; letter-spacing: .18em; }
 .plaque-back strong { font:500 clamp(1.7rem,4vw,4rem)/1 Georgia,serif; letter-spacing:-.06em; }
 @keyframes credential-turn { from { transform:rotateZ(-5deg) rotateX(7deg) rotateY(-16deg); } to { transform:rotateZ(-5deg) rotateX(7deg) rotateY(344deg); } }
 #project-results .project-card { scroll-margin-top: 6rem; backdrop-filter: none; transform-style: flat; }
+.profile-index > details[open] > summary { color: #b4f6e7; }
+.profile-index > details > section { border-top: 0; padding-block: 1rem 2rem; }
+.profile-index > details > section > .container { padding-inline: 0; }
+.profile-index > details h2 { font-size: clamp(2rem, 4vw, 3.25rem); margin-bottom: .75rem; }
