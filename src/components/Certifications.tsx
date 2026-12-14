@@ -25,11 +25,10 @@ const Certifications = () => {
               <div className="plaque" style={{ animationPlayState: playing ? "running" : "paused" }} aria-hidden="true">
                 {Array.from({ length: 9 }, (_, i) => <i key={i} className="plaque-edge" style={{ transform: `translateZ(${i - 4}px)` }} />)}
                 <div className="plaque-face"><small>ASHLEY VAN ROOYEN</small><img src="/assets/security-plus.svg" alt="" loading="lazy" /><span>CompTIA Security+</span></div>
-                <div className="plaque-face plaque-back"><small>ASHLEY VAN ROOYEN</small><strong>Security+</strong><span>Obtained<br />30 September 2026</span><span>Expires<br />30 September 2029</span></div>
+                <div className="plaque-face plaque-back"><small>ASHLEY VAN ROOYEN</small><strong>Security+</strong><span>CompTIA</span></div>
               </div>
             </div>
             <div><h3>CompTIA Security+</h3>
-              <p>Obtained <time dateTime="2026-09-30">30 September 2026</time><br />Expires <time dateTime="2029-09-30">30 September 2029</time></p>
               <button type="button" onClick={() => setPlaying(!playing)}>{playing ? "Pause rotation" : "Resume rotation"}</button>
             </div>
           </article>

@@ -91,10 +91,9 @@ const Hero = () => {
 
           <motion.div variants={cardReveal} className="mx-auto w-full max-w-sm overflow-hidden border border-white/15">
             <div className="overflow-hidden"><img src="/assets/Me.jpeg" alt="Ashley Van Rooyen" fetchPriority="high" className="hero-portrait aspect-[4/5] w-full object-cover" /></div>
-            <div className="flex items-center gap-4 bg-[#f4f4f4] px-5 py-3 text-slate-900">
+            <div className="flex items-center justify-center gap-4 bg-[#f4f4f4] px-5 py-3 text-slate-900">
               <img src="/assets/security-plus.svg" alt="" width="68" height="68" />
-              <div><p className="text-base font-semibold">CompTIA Security+</p>
-                <p className="text-sm text-slate-700">Obtained 30 September 2026<br />Expires 30 September 2029</p></div>
+              <p className="text-base font-semibold">CompTIA Security+</p>
             </div>
           </motion.div>
         </div>
