@@ -20,7 +20,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 z-50 w-full border-b border-white/10 bg-background/70 shadow-[0_10px_35px_rgba(0,0,0,0.22)] backdrop-blur-xl">
+    <nav className="fixed top-0 z-50 w-full bg-gradient-to-b from-black/85 to-black/65 backdrop-blur-xl">
       <div className="container mx-auto px-3 sm:px-6 py-3">
         <div className="flex items-center justify-between gap-2">
           <button
