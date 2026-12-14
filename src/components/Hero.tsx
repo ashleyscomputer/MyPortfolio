@@ -1,5 +1,6 @@
 import { ArrowDown, Download, Github, Linkedin, Mail, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
+import QuoteRequest from "./QuoteRequest";
 import { Button } from "./ui/button";
 
 import { cardReveal, revealUp, staggerContainer } from "@/lib/animations";
@@ -40,12 +41,8 @@ const Hero = () => {
               </p>
             </motion.div>
 
-            <motion.p variants={revealUp} className="mx-auto max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8 lg:mx-0">
-              I build practical apps, analyze messy data, and explore cybersecurity through real projects,
-              hackathons, and hands-on technical work.
-            </motion.p>
-
             <motion.div variants={revealUp} className="flex flex-col items-center gap-4 pt-2 sm:flex-row sm:flex-wrap lg:justify-start">
+              <QuoteRequest />
               <Button size="lg" onClick={scrollToProjects} className="rounded-full px-7 shadow-[0_0_24px_rgba(34,211,238,0.22)]">
                 View Projects
                 <ArrowDown className="h-4 w-4" />
@@ -126,6 +123,7 @@ const Hero = () => {
 };
 
 export default Hero;
+
 
 
 

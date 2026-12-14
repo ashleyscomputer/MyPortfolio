@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Download, Github, Linkedin, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import QuoteRequest from "./QuoteRequest";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 import { cardReveal, revealUp, staggerContainer, viewportOnce } from "@/lib/animations";
@@ -55,6 +56,11 @@ const Contact = () => {
               Open to junior cybersecurity, data, software development, and IT support opportunities.
             </p>
           </motion.div>
+
+          <section id="quotation" className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-5 border-y border-white/15 py-7">
+            <h3 className="text-2xl font-semibold">Need an app or website?</h3>
+            <QuoteRequest />
+          </section>
 
           <motion.div variants={cardReveal} className="mx-auto max-w-5xl">
             <Card className="glass-panel overflow-hidden rounded-2xl">
@@ -121,3 +127,4 @@ const Contact = () => {
 };
 
 export default Contact;
+
