@@ -18,7 +18,7 @@ export default function Experience() {
         ))}
       </ol>
       <h3 className="mb-4 mt-8 font-semibold">Earlier roles</h3>
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {earlierRoles.map(({ title, company, description }) => (
           <div key={company} className="border-t border-white/15 pt-3 text-sm leading-6">
             <h4 className="font-semibold">{title}</h4>
@@ -30,3 +30,4 @@ export default function Experience() {
     </section>
   );
 }
+
