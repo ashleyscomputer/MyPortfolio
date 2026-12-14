@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, Terminal } from "lucide-react";
 
 const commands = [
-  { name: "whoami", text: "I’m Ashley Van Rooyen, an ICT graduate from Kimberley. I’m an ICT intern at the Department of Education, and I build full-stack apps." },
+  { name: "whoami", text: "I’m Ashley Van Rooyen, an ICT graduate from Kimberley. I’m an ICT intern at the Department of Education, and I build full-stack apps. I’m passionate about cybersecurity, especially how to recognise scams and protect the people using my software." },
   { name: "skills", text: "I enjoy Linux, SQL, web development and cybersecurity. I’m also exploring how machine learning models make predictions.", target: "skills" },
   { name: "experience", text: "Opening my work timeline…", target: "experience" },
   { name: "projects", text: "Opening my project gallery…", target: "projects" },
@@ -23,7 +23,7 @@ export default function ProfileTerminal() {
     }
     const command = commands.find(item => item.name === value);
     if (!command) {
-      setAnswer("Try who am i, skills, experience, projects, contact or clear.");
+      setAnswer("Try whoami, skills, experience, projects, contact or clear.");
       return;
     }
     setAnswer(command.text);
@@ -44,7 +44,7 @@ export default function ProfileTerminal() {
         <input aria-label="Portfolio command" value={input} onChange={event => setInput(event.target.value)}
           autoComplete="off" autoCapitalize="none" spellCheck={false} maxLength={60}
           className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-slate-400"
-          placeholder="Type “who am i”" />
+          placeholder="Type “whoami”" />
         <button className="rounded-lg bg-cyan-100 p-3 text-slate-950" aria-label="Run command"><ArrowRight size={18} /></button>
       </div>
       <p className="mt-1 text-xs text-slate-400">Try help for commands</p>

@@ -29,7 +29,7 @@ const Hero = () => {
                 ICT graduate &amp; full-stack developer
               </p>
               <p className="text-balance text-xl font-bold text-cyan-200 md:text-2xl">
-                Data, AI &amp; cybersecurity
+                Passionate about cybersecurity
               </p>
             </motion.div>
 
@@ -90,7 +90,7 @@ const Hero = () => {
           </motion.div>
 
           <motion.div variants={cardReveal} className="mx-auto w-full max-w-sm overflow-hidden border border-white/15">
-            <img src="/assets/Me.jpeg" alt="Ashley Van Rooyen" fetchPriority="high" className="aspect-[4/5] w-full object-cover" />
+            <div className="overflow-hidden"><img src="/assets/Me.jpeg" alt="Ashley Van Rooyen" fetchPriority="high" className="hero-portrait aspect-[4/5] w-full object-cover" /></div>
             <div className="flex items-center gap-4 bg-[#f4f4f4] px-5 py-3 text-slate-900">
               <img src="/assets/security-plus.svg" alt="" width="68" height="68" />
               <div><p className="text-base font-semibold">CompTIA Security+</p>

@@ -9,7 +9,7 @@ export default function NfcStory() {
   const [taps, setTaps] = useState(0);
 
   return (
-    <div ref={frame} className={started ? "nfc-story arrived" : "nfc-story"} role="group" aria-label="Example client conversation and NFC clock-in demo">
+    <div ref={frame} className={started ? "nfc-story arrived" : "nfc-story"} role="group" aria-label="Example client conversation and interactive NFC clock-in">
       <p className="client-message">Can you automate clock-ins for my team?</p>
       <div className="ashley-reply">
         <img src="/assets/Me.jpeg" alt="Ashley" width="32" height="32" />
@@ -19,7 +19,6 @@ export default function NfcStory() {
       <div className="nfc-demo">
         <div className="flex items-center gap-2 font-semibold">
           <Radio size={21} /> NFC clock-in
-          <span className="ml-auto text-xs font-normal text-slate-600">Demo</span>
         </div>
         <button type="button" className="badge-tap" onClick={() => setTaps(count => count + 1)}>
           <CreditCard key={taps} size={26} aria-hidden="true" /> Tap employee badge

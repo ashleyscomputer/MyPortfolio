@@ -592,3 +592,42 @@ main .section-kicker { color: #bbd4c4; letter-spacing: .18em; }
   details[open] .career-path li > :is(p, .career-entry) { animation: career-arrive .4s ease-out backwards; animation-delay: inherit; }
   details[open] .career-path li > .career-dot { animation: career-pulse .4s ease-out backwards; animation-delay: inherit; }
 }
+
+@keyframes portrait-depth {
+  from { transform: scale(1); }
+  to { transform: scale(1.12) translateY(3%); }
+}
+@keyframes hero-light {
+  from { transform: translate3d(0, 0, 0); opacity: .25; }
+  to { transform: translate3d(-30%, 22%, 0); opacity: .65; }
+}
+@keyframes section-rise {
+  from { transform: translateY(24px); opacity: .65; }
+  to { transform: none; opacity: 1; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #hero { view-timeline-name: --intro; }
+    #hero::before {
+      content: "";
+      position: absolute;
+      inset: -25% -10% 0 20%;
+      pointer-events: none;
+      background: radial-gradient(ellipse, #3ea89b55, transparent 65%);
+      animation: hero-light linear both;
+      animation-timeline: --intro;
+      animation-range: exit 0% exit 90%;
+    }
+    .hero-portrait {
+      transform-origin: 50% 38%;
+      animation: portrait-depth linear both;
+      animation-timeline: --intro;
+      animation-range: exit 0% exit 95%;
+    }
+    #quotation > div:first-child, #projects h2, #profile > h2, #profile > form {
+      animation: section-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
