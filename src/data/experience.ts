@@ -27,7 +27,7 @@ export const experiences = [
     title: "IT Systems Support Learnership (NQF 5)",
     company: "SpecCon Holdings",
     period: "2023 – 2024",
-    description: "I practised network troubleshooting, system administration, backup recovery and SQL across 72 modules. My final integrated exam mark was 86.11%.",
+    description: "I completed 72 modules in networking, technical support, operating systems, databases, security and technical reporting. My final integrated exam mark was 86.11%.",
     link: { label: "View learnership document", href: "/Ashley-Van-Rooyen-NQF5.pdf" },
   },
 ];

@@ -21,14 +21,6 @@ export const achievements: Achievement[] = [
     imageFit: "contain",
   },
   {
-    title: "Regional Winner",
-    subtitle: "Security Summit 2025 Hackathon #SSHack25",
-    description:
-      "Recognized as a regional winner at the Security Summit 2025 Hackathon, applying cybersecurity thinking and technical problem-solving in a competitive environment. Winning team photo with Dr. James Stanger, Chief Technology Evangelist at CompTIA.",
-    tags: ["Cybersecurity", "Ethical Hacking", "Problem Solving", "Teamwork", "#SSHack25"],
-    image: "/assets/SSHack25.jpg",
-  },
-  {
     title: "3rd Place, Technical Division",
     subtitle: "Annual DIRISA Student Datathon Challenge 2025",
     location: "Cape Town",
@@ -38,10 +30,11 @@ export const achievements: Achievement[] = [
     image: "/assets/DirisaHackathon.jpg",
   },
   {
-    title: "IT Systems Support NQF 5 Completed",
-    subtitle: "SpecCon Holdings",
+    title: "Regional Winner",
+    subtitle: "Security Summit 2025 Hackathon #SSHack25",
     description:
-      "Completed an IT Systems Support NQF Level 5 learnership covering networking, technical support, operating systems, databases, security hygiene, and technical reporting.",
-    tags: ["IT Support", "Networking", "Databases", "Security", "Documentation"],
+      "Recognized as a regional winner at the Security Summit 2025 Hackathon, applying cybersecurity thinking and technical problem-solving in a competitive environment. Winning team photo with Dr. James Stanger, Chief Technology Evangelist at CompTIA.",
+    tags: ["Cybersecurity", "Ethical Hacking", "Problem Solving", "Teamwork", "#SSHack25"],
+    image: "/assets/SSHack25.jpg",
   },
 ];
