@@ -135,10 +135,10 @@ export const projects: Project[] = [
     ],
     impact:
       "Helps users pause, inspect suspicious content, and understand the warning signs behind common online scams before taking action.",
-    coverImage: "/assets/project-covers/scamguard-cover.jpg",
+    coverImage: "/assets/project-covers/scamguard-binary.png",
     coverLabel: "GIGO cybersecurity project",
     links: {},
-    images: ["/assets/project-covers/scamguard-cover.jpg"],
+    images: ["/assets/project-covers/scamguard-binary.png"],
   },
   {
     slug: "sneaker-resale-store",
