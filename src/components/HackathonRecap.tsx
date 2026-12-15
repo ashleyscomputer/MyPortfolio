@@ -14,11 +14,7 @@ const HackathonRecap = () => {
           className="mx-auto max-w-5xl space-y-7"
         >
           <motion.div variants={revealUp} className="text-center">
-            <p className="section-kicker">Watch The Win</p>
-            <h2 className="text-3xl font-black md:text-5xl">Security Summit Hackathon Recap</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-              A short recap from the Security Summit 2025 Hackathon.
-            </p>
+            <h2>Security Summit 2025</h2>
           </motion.div>
 
           <motion.div variants={cardReveal} className="glass-panel overflow-hidden rounded-2xl p-3">

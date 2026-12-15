@@ -1,8 +1,10 @@
-import { motion } from "framer-motion";
-import { Download, Github, Linkedin, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
-import { Button } from "./ui/button";
-import { Card, CardContent } from "./ui/card";
-import { cardReveal, revealUp, staggerContainer, viewportOnce } from "@/lib/animations";
+import NfcStory from "./NfcStory";
+import { Github, Linkedin, Mail, Phone, QrCode, ShieldCheck } from "lucide-react";
+import QuoteRequest from "./QuoteRequest";
+
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ui/dialog";
+
+const whatsapp = "https://wa.me/27813229264";
 
 const contactItems = [
   {
@@ -32,92 +34,53 @@ const contactItems = [
   {
     label: "WhatsApp",
     value: "081 322 9264",
-    href: "https://wa.me/27813229264",
+    href: whatsapp,
     icon: Phone,
   },
 ];
 
 const Contact = () => {
   return (
-    <section id="contact" className="relative py-12 sm:py-16 lg:py-20">
-      <div className="container mx-auto px-6">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          className="space-y-8 sm:space-y-10 lg:space-y-12"
-        >
-          <motion.div variants={revealUp} className="mx-auto max-w-3xl text-center">
-            <p className="section-kicker">Contact</p>
-            <h2 className="text-4xl font-black md:text-5xl">Let's Connect</h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Open to junior cybersecurity, data, software development, and IT support opportunities.
-            </p>
-          </motion.div>
-
-          <motion.div variants={cardReveal} className="mx-auto max-w-5xl">
-            <Card className="glass-panel overflow-hidden rounded-2xl">
-              <CardContent className="grid gap-8 p-6 md:grid-cols-[0.85fr_1.15fr] md:p-8">
-                <div className="flex flex-col justify-between gap-6 rounded-2xl border border-cyan-300/20 bg-cyan-300/10 p-6">
-                  <div className="space-y-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-300/30 bg-background/40 text-cyan-100 shadow-[0_0_24px_rgba(34,211,238,0.18)]">
-                      <MessageCircle className="h-6 w-6" />
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-bold">Available for useful work.</h3>
-                      <p className="mt-3 leading-7 text-muted-foreground">
-                        Junior cybersecurity, data, software development, IT support, and technical teams that value curiosity.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-background/45 p-4">
-                    <MapPin className="h-5 w-5 shrink-0 text-fuchsia-200" />
-                    <div>
-                      <p className="font-semibold">Kimberley, South Africa</p>
-                      <p className="text-sm text-muted-foreground">Remote-friendly, opportunity-ready.</p>
-                    </div>
-                  </div>
-
-                  <Button size="lg" className="rounded-full" asChild>
-                    <a href="/Ashley-Van-Rooyen-CV-2025.pdf" download>
-                      <Download className="h-4 w-4" />
-                      Download Full CV
-                    </a>
-                  </Button>
-                </div>
-
-                <motion.div variants={staggerContainer} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {contactItems.map((item) => {
-                    const Icon = item.icon;
-                    const isExternal = item.href.startsWith("https://");
-
-                    return (
-                      <motion.a
-                        key={item.label}
-                        variants={cardReveal}
-                        href={item.href}
-                        target={isExternal ? "_blank" : undefined}
-                        rel={isExternal ? "noopener noreferrer" : undefined}
-                        className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-all duration-300 hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:shadow-[0_0_28px_rgba(34,211,238,0.12)]"
-                      >
-                        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-300/25 bg-cyan-300/10 text-cyan-100 transition-transform group-hover:scale-110">
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <p className="font-semibold text-foreground">{item.label}</p>
-                        <p className="mt-1 break-words text-sm text-muted-foreground">{item.value}</p>
-                      </motion.a>
-                    );
-                  })}
-                </motion.div>
-              </CardContent>
-            </Card>
-          </motion.div>
-        </motion.div>
+    <section id="contact" className="scroll-mt-16 py-5 md:py-10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div id="quotation" className="grid items-center gap-4 md:grid-cols-2">
+          <div className="space-y-3">
+            <h2>Let’s talk</h2>
+            <p className="text-muted-foreground">What would you like to build?</p>
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-3">
+              <QuoteRequest />
+              <Dialog>
+                <DialogTrigger className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 px-2 text-sm font-medium text-white transition-colors hover:bg-white/10 sm:px-5">
+                  <QrCode size={19} aria-hidden="true" /> Chat with me
+                </DialogTrigger>
+                <DialogContent data-lenis-prevent className="max-h-[95dvh] gap-3 p-5 w-[92vw] max-w-sm overflow-y-auto rounded-2xl border-white/20 bg-black text-center text-white sm:rounded-2xl">
+                  <DialogTitle className="pt-1 text-2xl">Chat with me</DialogTitle>
+                  <DialogDescription className="text-neutral-300">
+                    Scan the code or tap below to start a WhatsApp chat.
+                  </DialogDescription>
+                  <img src="/assets/ashley-whatsapp.png" alt="WhatsApp QR code for Ashley Van Rooyen" className="mx-auto aspect-square w-full max-w-[clamp(132px,calc(95dvh_-_224px),264px)] rounded-xl" />
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full bg-white font-semibold text-black hover:bg-neutral-200">
+                    Open WhatsApp
+                  </a>
+                </DialogContent>
+              </Dialog>
+            </div>
+          </div>
+          <NfcStory />
+        </div>
+        <div className="mt-4 grid grid-cols-3 items-center border-t border-white/15 pt-2 sm:flex sm:flex-wrap sm:gap-x-6">
+          {contactItems.map(({ label, href, icon: Icon, value }) => (
+            <a key={label} href={href} className="inline-flex min-h-11 items-center gap-1 text-xs hover:underline sm:text-sm">
+              <Icon size={16} />{label === "Email" ? <><span className="sm:hidden">Email</span><span className="hidden sm:inline">{value}</span></> : label}
+            </a>
+          ))}
+          <a className="py-3 text-xs underline sm:text-sm" href="/Ashley-Van-Rooyen-CV-2025.pdf" download>Download CV</a>
+        </div>
       </div>
     </section>
   );
 };
 
 export default Contact;
+
+

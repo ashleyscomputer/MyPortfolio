@@ -1,4 +1,4 @@
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "./ui/button";
 
@@ -7,11 +7,10 @@ const Navbar = () => {
 
   const navItems = [
     { label: "Home", href: "#hero" },
-    { label: "Skills", href: "#skills" },
-    { label: "Projects", href: "#projects" },
-    { label: "Achievements", href: "#achievements" },
-    { label: "Experience", href: "#experience" },
     { label: "Contact", href: "#contact" },
+    { label: "Projects", href: "#projects" },
+    { label: "Profile", href: "#profile" },
+
   ];
 
   const scrollToSection = (href: string) => {
@@ -21,21 +20,19 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 z-50 w-full border-b border-white/10 bg-background/70 shadow-[0_10px_35px_rgba(0,0,0,0.22)] backdrop-blur-xl">
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
+    <nav className="fixed top-0 z-50 w-full bg-gradient-to-b from-black/85 to-black/65 backdrop-blur-xl">
+      <div className="container mx-auto px-3 sm:px-6 py-3">
+        <div className="flex items-center justify-between gap-2">
           <button
             onClick={() => scrollToSection("#hero")}
-            className="group text-left text-lg font-bold text-foreground transition-colors hover:text-primary md:text-xl"
+            className="mr-auto text-left text-sm sm:text-lg font-bold text-white md:text-xl"
           >
-            <span className="aurora-text">Ashley Van Rooyen</span>
-            <span className="block text-[10px] font-medium uppercase tracking-[0.25em] text-muted-foreground group-hover:text-cyan-200">
-              Cybersecurity • Data • Development
-            </span>
+            <span className="striped-name">Ashley Van Rooyen</span>
+
           </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6 mr-3">
             {navItems.map((item) => (
               <button
                 key={item.href}
@@ -45,17 +42,19 @@ const Navbar = () => {
                 {item.label}
               </button>
             ))}
-            <a href="/Ashley-Van-Rooyen-CV-2025.pdf" download>
-              <Button variant="default" size="sm" className="rounded-full shadow-[0_0_24px_rgba(34,211,238,0.25)]">
-                Download CV
-              </Button>
+            <a href="/Ashley-Van-Rooyen-CV-2025.pdf" download className="text-sm font-medium hover:underline">
+              Download CV
             </a>
           </div>
+          <a href="/hire" className="group inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-white px-3 text-xs font-semibold text-black transition-shadow hover:shadow-[0_0_22px_#ffffff4d] sm:gap-2 sm:px-5 sm:text-sm">
+            Want to hire me?
+            <ArrowUpRight size={16} className="motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
 
           {/* Mobile Menu Button */}
           <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-foreground"
+            aria-label="Toggle navigation" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}
+            className="lg:hidden text-foreground"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -63,7 +62,7 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden mt-4 pb-4 flex flex-col gap-4 animate-fade-in">
+          <div className="lg:hidden mt-4 pb-4 flex flex-col gap-4 animate-fade-in">
             {navItems.map((item) => (
               <button
                 key={item.href}
@@ -86,3 +85,5 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
+

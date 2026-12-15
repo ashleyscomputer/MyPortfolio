@@ -1,13 +1,13 @@
+import PrivatePreview from "@/components/PrivatePreview";
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, CheckCircle, DatabaseZap, ExternalLink, Github, ShieldCheck, Sparkles, Target } from "lucide-react";
 import { motion } from "framer-motion";
 import { projects } from "@/data/projects";
+import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import dataAnalyticsImg from "@/assets/data-analytics.png";
-import sneakerWebsiteImg from "@/assets/sneaker-website.png";
 import nfcStudentCardImg from "@/assets/nfc-student-card.webp";
 import gbvPanicButtonImg from "@/assets/gbv-panic-button.jpg";
 import studentPortalImg from "@/assets/student-portal.jpg";
@@ -15,7 +15,6 @@ import { cardReveal, revealUp, staggerContainer } from "@/lib/animations";
 
 const imageMap: Record<string, string> = {
   "data-analytics": dataAnalyticsImg,
-  "sneaker-website": sneakerWebsiteImg,
   "nfc-student-card": nfcStudentCardImg,
   "gbv-panic-button": gbvPanicButtonImg,
   "student-portal": studentPortalImg,
@@ -92,7 +91,13 @@ const ProjectDetail = () => {
       </header>
 
       <main>
-        {imageSrc ? (
+        {project.privatePreview ? (
+          <div className="h-48 md:h-64"><PrivatePreview /></div>
+        ) : imageSrc && !project.coverImage ? (
+          <a href={imageSrc} target="_blank" rel="noreferrer" className="block bg-black/30">
+            <img src={imageSrc} alt={`${project.title} landing page`} className="mx-auto max-h-[70svh] w-full object-contain" />
+          </a>
+        ) : imageSrc ? (
           <div className="relative h-[360px] overflow-hidden bg-muted md:h-[460px]">
             <img src={imageSrc} alt={`${project.title} preview`} className="h-full w-full object-cover opacity-85" />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent" />
@@ -116,19 +121,7 @@ const ProjectDetail = () => {
         >
           <div className="mx-auto max-w-4xl space-y-8">
             <motion.div variants={revealUp} className="space-y-5">
-              <div className="flex flex-wrap items-center gap-3">
-                <Badge variant="outline" className="border-cyan-300/30 bg-cyan-300/10 text-cyan-100">
-                  {project.category}
-                </Badge>
-                {project.coverLabel && (
-                  <Badge variant="outline" className="border-white/15 bg-white/5 text-foreground/85">
-                    {project.coverLabel}
-                  </Badge>
-                )}
-                <span className="text-muted-foreground">{project.year}</span>
-                <span className="text-muted-foreground">/</span>
-                <span className="text-muted-foreground">{project.role}</span>
-              </div>
+              <p className="text-sm text-muted-foreground">{project.year} · {project.role}</p>
               <h1 className="text-balance text-4xl font-black md:text-6xl">{project.title}</h1>
               <p className="text-xl leading-8 text-muted-foreground">{project.summary}</p>
               {project.impact && (
@@ -157,23 +150,12 @@ const ProjectDetail = () => {
               </div>
             </motion.div>
 
-            <motion.div variants={cardReveal}>
-              <Card className="glass-panel rounded-2xl">
-                <CardContent className="space-y-4 p-6">
-                  <h2 className="text-xl font-bold">Tech Stack</h2>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech) => (
-                      <Badge key={tech} variant="secondary" className="skill-badge">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+            <motion.p variants={revealUp} className="text-sm leading-6 text-muted-foreground">
+              <strong className="text-foreground">Built with</strong> {project.tech.join(", ")}
+            </motion.p>
 
             <motion.div variants={revealUp} className="space-y-4">
-              <h2 className="text-2xl font-bold">Overview</h2>
+              <h2 className="text-2xl font-bold">The idea behind it</h2>
               <p className="leading-8 text-muted-foreground">{project.description}</p>
             </motion.div>
 
@@ -226,7 +208,7 @@ const ProjectDetail = () => {
             )}
 
             <motion.div variants={revealUp} className="space-y-4">
-              <h2 className="text-2xl font-bold">Key Features & Achievements</h2>
+              <h2 className="text-2xl font-bold">What it does</h2>
               <ul className="space-y-3">
                 {project.highlights.map((highlight) => (
                   <li key={highlight} className="flex items-start gap-3">
@@ -239,7 +221,7 @@ const ProjectDetail = () => {
 
             {galleryImages.length > 0 && (
               <motion.div variants={revealUp} className="space-y-4">
-                <h2 className="text-2xl font-bold">Project Screens</h2>
+                <h2 className="text-2xl font-bold">A closer look</h2>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {galleryImages.map((img, index) => {
                     const galleryImage = resolveProjectImage(img);
@@ -249,12 +231,16 @@ const ProjectDetail = () => {
                     }
 
                     return (
-                      <img
-                        key={img}
-                        src={galleryImage}
-                        alt={`${project.title} screenshot ${index + 1}`}
-                        className="w-full rounded-2xl border border-white/10"
-                      />
+                      <Dialog key={img}>
+                        <DialogTrigger className="group overflow-hidden rounded-lg border border-white/10 bg-black/20 p-2 text-left">
+                          <img loading="lazy" src={galleryImage} alt={`${project.title} screenshot ${index + 1}`} className="h-48 w-full object-contain" />
+                          <span className="block px-2 pt-2 text-sm underline underline-offset-4">{img.includes("-mobile.webp") ? "Mobile view" : img.includes("-desktop.webp") ? "Desktop view" : "Enlarge image"}</span>
+                        </DialogTrigger>
+                        <DialogContent aria-describedby={undefined} className="w-[94vw] max-w-6xl">
+                          <DialogTitle>{project.title}</DialogTitle>
+                          <img src={galleryImage} alt={`${project.title} enlarged view ${index + 1}`} className="max-h-[78vh] w-full object-contain" />
+                        </DialogContent>
+                      </Dialog>
                     );
                   })}
                 </div>

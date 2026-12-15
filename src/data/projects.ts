@@ -13,6 +13,7 @@ export type Project = {
   security?: string[];
   proofPoints?: string[];
   impact?: string;
+  privatePreview?: boolean;
   coverImage?: string;
   coverLabel?: string;
   links: {
@@ -25,10 +26,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "drift-car-rental",
+    title: "Drift Car Rental",
+    summary: "Book one of 70 rental cars across five branches.",
+    description: "Drift connects a guest booking flow with a fleet calendar and an operations dashboard. The university project models rental pricing, extras, availability and cancellation requests.",
+    role: "Full-stack development",
+    year: "2026",
+    category: "Web",
+    tech: ["React", "Vite", "Node.js"],
+    highlights: ["Browse 70 vehicles by type, price and availability", "Choose rental extras and see a booking total", "Manage reservations through calendar and table views"],
+    coverImage: "/assets/project-covers/drift-original.webp",
+    images: ["/assets/project-covers/drift-desktop.webp", "/assets/project-covers/drift-mobile.webp"],
+    links: { live: "https://drift-car-rental.vercel.app", repo: "https://github.com/ashleyscomputer/drift-car-rental" },
+  },
+  {
     slug: "dataquest-loan-risk-dashboard",
     title: "FNB DataQuest – Credit Risk Modelling",
-    summary:
-      "An interpretable credit-risk modelling workflow using WoE, IV, and Logistic Regression, delivered through a Streamlit decision-support application.",
+    summary: "Explore credit risk with an explainable lending model.",
     description:
       "Built for the FNB DataQuest 2026 lending challenge, this project develops a statistically sound and explainable credit-risk model. It uses Weight of Evidence, Information Value, and Logistic Regression for feature selection and prediction, with a Streamlit application that presents model evidence and business-facing decision support.",
     role: "Data & Machine Learning Developer",
@@ -89,8 +103,7 @@ export const projects: Project[] = [
   {
     slug: "scamguard",
     title: "ScamGuard",
-    summary:
-      "An offline-first Android cybersecurity app that analyses suspicious messages, URLs, and phone numbers to help users recognise potential scams.",
+    summary: "Check suspicious links, messages and numbers offline.",
     description:
       "Developed for the GIGO project and hackathon, ScamGuard combines deterministic scam detection with multi-agent threat intelligence and GIGO governance. It scores suspicious content, explains warning signals, stores scan history locally, teaches common scam patterns, and routes uncertain intelligence for human review.",
     role: "Android & Cybersecurity Developer",
@@ -123,16 +136,15 @@ export const projects: Project[] = [
     ],
     impact:
       "Helps users pause, inspect suspicious content, and understand the warning signs behind common online scams before taking action.",
-    coverImage: "/assets/project-covers/scamguard-cover.jpg",
+    coverImage: "/assets/project-covers/scamguard-binary.png",
     coverLabel: "GIGO cybersecurity project",
     links: {},
-    images: ["/assets/project-covers/scamguard-cover.jpg"],
+    images: ["/assets/project-covers/scamguard-binary.png"],
   },
   {
     slug: "sneaker-resale-store",
     title: "KickStreet - Premium Sneaker Marketplace",
-    summary:
-      "A premium sneaker resale platform concept with predictive search, advanced filters, cart flow, payment-gateway planning, and admin sales visibility.",
+    summary: "Browse sneakers and order through WhatsApp.",
     description:
       "KickStreet is a polished e-commerce build for the South African sneaker resale market. It focuses on a fast product discovery experience, clean shopping cart flow, multi-payment gateway architecture, and an admin dashboard that can track catalogue and sales activity without making the buyer journey feel heavy.",
     role: "Full Stack Developer",
@@ -167,18 +179,15 @@ export const projects: Project[] = [
     ],
     impact:
       "Shows full-stack product thinking: polished storefront UX, checkout planning, and operational admin features in one project.",
-    coverImage: "/assets/project-covers/kickstreet-cover.png",
     coverLabel: "Security-minded commerce",
-    links: {
-      live: "#",
-      demo: "#",
-    },
-    images: ["sneaker-website"],
+    privatePreview: true,
+    links: {},
+    images: [],
   },
   {
     slug: "nfc-student-card",
     title: "NFC Student Card System",
-    summary: "Digital student ID with NFC scanning, Firebase backend, authentication, and real-time admin analytics.",
+    summary: "Scan student IDs and track card activity in real time.",
     description:
       "A digital student card system for Sol Plaatje University workflows, combining a mobile student experience with NFC scanning, Firebase authentication, Firestore storage, and an admin dashboard for monitoring active cards and scan activity.",
     role: "Mobile & Backend Developer",
@@ -222,8 +231,7 @@ export const projects: Project[] = [
   {
     slug: "student-portal",
     title: "Academic Student Portal",
-    summary:
-      "A full-stack Django academic portal designed to streamline transcript access, authentication, and SQL-driven reporting through a clean dashboard experience.",
+    summary: "Manage academic records, reports and transcripts.",
     description:
       "This academic portal gives students and administrators a more efficient way to manage academic records. Built with Django and SQL, it supports secure authentication, transcript views, structured reports, and dashboard-style access to academic information.",
     role: "Backend Developer",
@@ -266,7 +274,7 @@ export const projects: Project[] = [
   {
     slug: "data-analytics-dashboard",
     title: "Data Analysis & Visualization Platform",
-    summary: "Interactive dashboards and notebooks for economic data analysis with Python, Pandas, and Plotly.",
+    summary: "Explore economic trends in interactive dashboards.",
     description:
       "A data analysis platform focused on GDP and inflation trends in South Africa from 2014 to 2023. It combines cleaning, statistical exploration, notebook-based analysis, and interactive charting so economic patterns can be inspected and explained clearly.",
     role: "Data Analyst",
@@ -309,7 +317,7 @@ export const projects: Project[] = [
   {
     slug: "gbv-panic-button",
     title: "GBV Panic Button App",
-    summary: "Safety app with safe-word panic trigger, geo-mapping, offline-ready alerts, and community hazard reporting.",
+    summary: "Trigger a location alert with a safe word.",
     description:
       "Developed during the Security Summit 2025 Hackathon, this emergency response mobile app helps GBV victims discreetly signal for help. It includes a safe-word panic trigger, real-time location sharing, offline-ready alert queuing, and community-driven hazard mapping for identifying unsafe areas.",
     role: "Mobile Developer (Team Lead)",
@@ -351,3 +359,4 @@ export const projects: Project[] = [
     images: ["gbv-panic-button"],
   },
 ];
+

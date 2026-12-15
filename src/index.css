@@ -177,18 +177,6 @@
     0 0 36px hsl(188 94% 53% / 0.14);
 }
 
-.skill-badge {
-  border: 1px solid hsl(0 0% 100% / 0.1) !important;
-  background: hsl(0 0% 100% / 0.06) !important;
-  color: hsl(var(--foreground) / 0.88) !important;
-  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.06);
-}
-
-.skill-badge:hover {
-  border-color: hsl(188 94% 53% / 0.35) !important;
-  color: hsl(188 100% 86%) !important;
-}
-
 .social-icon {
   display: inline-flex;
   height: 2.75rem;
@@ -213,15 +201,36 @@
   box-shadow: 0 0 26px hsl(188 94% 53% / 0.14);
 }
 
-.aurora-text {
-  background: linear-gradient(90deg, hsl(188 100% 84%), hsl(307 94% 78%), hsl(84 90% 72%));
-  background-size: 180% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: aurora-slide 8s ease-in-out infinite alternate;
+.striped-name {
+  display: inline-block;
+  color: white;
+  letter-spacing: -.035em;
+  font-weight: 750;
 }
 
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    .striped-name {
+      background-image: linear-gradient(115deg,
+        #ffffffde 26%, #ffffffa8 37%, #fff 45%, #ffffffb8 49%,
+        #fff 54%, #ffffffa8 62%, #ffffffde 74%);
+      background-size: 260% 100%;
+      background-position: center;
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .striped-name { animation: name-sweep 5s ease-in-out infinite; }
+}
+
+@keyframes name-sweep {
+  0% { background-position: 100% 50%; }
+  75%, 100% { background-position: 0% 50%; }
+}
 .rgb-easter-egg {
   position: relative;
   isolation: isolate;
@@ -436,15 +445,6 @@
   }
 }
 
-@keyframes aurora-slide {
-  from {
-    background-position: 0% 50%;
-  }
-  to {
-    background-position: 100% 50%;
-  }
-}
-
 @keyframes aura-drift {
   from {
     transform: translate3d(-1%, -1%, 0) scale(1);
@@ -493,4 +493,221 @@
   .marquee-track {
     animation-duration: 34s;
   }
+}
+
+/* Editorial scale and brushed-metal surfaces */
+#hero { background: radial-gradient(ellipse at 78% 46%, #263432 0%, #101719 41%, #090e10 76%); }
+#hero h1 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.075em; font-size: clamp(4rem, 8.6vw, 9.5rem); line-height: .94; }
+#hero .glass-panel { padding: 0; border-radius: 0; background: #111818; }
+#hero .glass-panel img { border-radius: 0; filter: saturate(.7); }
+main section:not(#hero) { border-top: 1px solid #ffffff18; }
+main section h2 { font-family: Georgia, serif; letter-spacing: -.055em; font-weight: 400; font-size: clamp(2.8rem, 5vw, 5.3rem); }
+main .glass-panel, main .project-card { border-radius: .35rem; background: #121b20; box-shadow: none; }
+main .section-kicker { color: #bbd4c4; letter-spacing: .18em; }
+.credential { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; background: #172025; border: 1px solid #ffffff24; }
+.credential img { width: 100%; height: auto; }
+.credential > div { padding: clamp(1.5rem,4vw,4rem); }
+.credential h3 { font: 400 clamp(3rem,6vw,6rem)/1 Georgia,serif; letter-spacing: -.06em; margin: .75rem 0 1.25rem; }
+.credential button,.credential a { display: inline-block; padding: .75rem 0; margin: 1rem 1rem 0 0; text-decoration: underline; text-underline-offset: .35em; }
+@media(max-width: 650px) { .credential { grid-template-columns: 1fr; } }
+@media(prefers-reduced-motion:no-preference) and (hover:hover) {
+  #hero .glass-panel img { transition: filter .6s; }
+  #hero .glass-panel:hover img { filter: saturate(1); }
+}
+#hero { min-height: auto; padding-block: clamp(7rem,12vh,10rem) 4rem; }
+.profile-index { padding-block:3rem; }
+.profile-index h2 { margin-bottom:1.5rem; }
+.credential .plaque-stage { display:grid; place-items:center; padding:0; aspect-ratio:1; perspective:1000px; background:radial-gradient(ellipse at 35% 28%,#36404b,#10151c 75%); overflow:hidden; }
+.plaque { width:58%; aspect-ratio: .78; position:relative; transform-style:preserve-3d; animation:credential-turn 12s linear infinite; }
+.plaque-edge,.plaque-face { position:absolute; inset:0; clip-path:polygon(8% 0,92% 0,100% 6%,100% 94%,92% 100%,8% 100%,0 94%,0 6%); }
+.plaque-edge { background:linear-gradient(120deg,#dae0e6,#444c54 42%,#c03a41 55%,#788491); }
+.plaque-face { display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:10% 5%; color:#20262c; background:white; border:3px solid #9da7af; backface-visibility:hidden; transform:translateZ(4.5px); }
+.credential .plaque-face img { width:78%; }
+.plaque-face small { font:600 clamp(.55rem,1vw,.8rem) monospace; letter-spacing:.1em; }
+.plaque-face span { font:500 clamp(.7rem,1.25vw,1rem)/1.4 system-ui; }
+.plaque-back { transform:rotateY(180deg) translateZ(4.5px); align-items:flex-start; padding-inline:12%; background:#f4f4f4; }
+.plaque-back strong { font:500 clamp(1.7rem,4vw,4rem)/1 Georgia,serif; letter-spacing:-.06em; }
+@keyframes credential-turn { from { transform:rotateZ(-5deg) rotateX(7deg) rotateY(-16deg); } to { transform:rotateZ(-5deg) rotateX(7deg) rotateY(344deg); } }
+#project-results .project-card { scroll-margin-top: 6rem; backdrop-filter: none; transform-style: flat; }
+.career-path { margin-left: 6px; }
+.career-path li { padding-bottom: 1.25rem; }
+.career-path li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  height: 100%;
+  width: 2px;
+  background: linear-gradient(#9be9dc, #407e7c);
+  transform-origin: top;
+}
+.career-dot {
+  position: absolute;
+  left: -5px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #112525;
+  border-radius: 50%;
+  background: #b4f6e7;
+  box-shadow: 0 0 14px #75eedc85;
+}
+.career-entry {
+  background: #132226;
+  border-radius: 4px 18px 18px;
+  padding: 1rem 1.25rem;
+}
+@keyframes career-line { from { transform: scaleY(0); } }
+@keyframes career-arrive { from { opacity: 0; transform: translateY(10px); } }
+@keyframes career-pulse { from { transform: scale(.3); } 65% { transform: scale(1.45); } }
+@media (prefers-reduced-motion: no-preference) {
+  details[open] .career-path li:not(:last-child)::before { animation: career-line .28s ease-out backwards; animation-delay: inherit; }
+  details[open] .career-path li > :is(p, .career-entry) { animation: career-arrive .4s ease-out backwards; animation-delay: inherit; }
+  details[open] .career-path li > .career-dot { animation: career-pulse .4s ease-out backwards; animation-delay: inherit; }
+}
+
+@keyframes portrait-depth {
+  from { transform: scale(1); }
+  to { transform: scale(1.12) translateY(3%); }
+}
+@keyframes hero-light {
+  from { transform: translate3d(0, 0, 0); opacity: .25; }
+  to { transform: translate3d(-30%, 22%, 0); opacity: .65; }
+}
+@keyframes section-rise {
+  from { transform: translateY(24px); opacity: .65; }
+  to { transform: none; opacity: 1; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #hero { view-timeline-name: --intro; }
+    #hero::before {
+      content: "";
+      position: absolute;
+      inset: -25% -10% 0 20%;
+      pointer-events: none;
+      background: radial-gradient(ellipse, #3ea89b55, transparent 65%);
+      animation: hero-light linear both;
+      animation-timeline: --intro;
+      animation-range: exit 0% exit 90%;
+    }
+    .hero-portrait {
+      transform-origin: 50% 38%;
+      animation: portrait-depth linear both;
+      animation-timeline: --intro;
+      animation-range: exit 0% exit 95%;
+    }
+    #quotation > div:first-child, #projects h2, #profile > h2, #profile > form {
+      animation: section-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+
+.profile-list {
+  display: grid;
+  gap: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  color: white;
+}
+
+.profile-list details {
+  background: #000;
+  border: 1px solid #353535;
+  border-radius: 18px;
+}
+
+.profile-list summary {
+  --silver-edge: linear-gradient(110deg, #333 0%, #666 12%, #fff 19%, #888 23%, #333 34%, #333 50%, #666 62%, #fff 69%, #888 73%, #333 84%, #333 100%);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 22px);
+  padding: clamp(16px, 2vw, 23px) clamp(14px, 3vw, 30px);
+  cursor: pointer;
+  scroll-margin-top: 5rem;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  border-radius: inherit;
+  background: #000;
+  color: #fff;
+}
+
+.profile-list summary small {
+  display: block;
+  margin-top: 4px;
+  color: #bebebe;
+  font-size: clamp(.78rem, 1.1vw, .9rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+}
+
+.profile-list summary::-webkit-details-marker { display: none; }
+
+/* The two layers share the same highlight, with a diffuse halo behind the rim. */
+.profile-list summary::before,
+.profile-list summary::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--silver-edge) 0 0 / 200% 100%;
+}
+
+.profile-list summary::before { filter: blur(7px); }
+.profile-list summary::after {
+  border: 1px solid transparent;
+  background: linear-gradient(#000, #000) padding-box, var(--silver-edge) 0 0 / 200% 100% border-box;
+}
+
+.profile-list summary:is(:hover, :focus-visible, :active)::before { opacity: .55; }
+.profile-list summary:is(:hover, :focus-visible, :active)::after,
+.profile-list details[open] summary::after { opacity: 1; }
+.profile-list summary:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.profile-symbol { stroke-width: 1.65; flex: none; }
+
+.profile-arrow {
+  margin-left: auto;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #181818;
+  border: 1px solid #414141;
+  color: #fff;
+}
+
+.profile-list summary:is(:hover, :focus-visible) .profile-arrow,
+.profile-list details[open] .profile-arrow { border-color: #ddd; background: #262626; }
+.profile-list details[open] .profile-arrow path:last-child { opacity: 0; }
+.profile-list details > section {
+  border: 0;
+  padding: 12px clamp(16px, 3vw, 32px) 24px;
+}
+.profile-list .container { padding-inline: 0; }
+.profile-list h2 { font-size: clamp(1.75rem, 4vw, 3rem); margin-bottom: .75rem; }
+
+@keyframes silver-sweep {
+  to { background-position: 100% 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-list summary::before,
+  .profile-list summary::after { transition: opacity .25s ease; }
+  .profile-list summary:is(:hover, :focus-visible)::before,
+  .profile-list summary:is(:hover, :focus-visible)::after { animation: silver-sweep 4s linear infinite; }
+  .profile-arrow, .profile-arrow path { transition: border-color .2s, background .2s, transform .25s, opacity .2s; }
+  .profile-list summary:is(:hover, :focus-visible) .profile-arrow { transform: scale(1.08); }
+  .profile-list summary:active .profile-arrow { transform: scale(.94); }
+  .profile-list details[open] > section { animation: career-arrive .25s ease-out; }
 }

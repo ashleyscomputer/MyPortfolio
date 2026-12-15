@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/project/:slug", "destination": "/index.html" },
+    { "source": "/hire", "destination": "/index.html" }
+  ]
+}
