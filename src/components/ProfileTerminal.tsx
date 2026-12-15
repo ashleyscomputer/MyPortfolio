@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, Terminal } from "lucide-react";
 
 const commands = [
-  { name: "whoami", text: "I’m Ashley Van Rooyen, an ICT graduate from Kimberley. I’m an ICT intern at the Department of Education, and I build full-stack apps. I’m passionate about cybersecurity, especially how to recognise scams and protect the people using my software." },
+  { name: "whoami", text: "I’m Ashley Van Rooyen, a full-stack developer from Kimberley. I’m an ICT intern at the Department of Education. I’m passionate about cybersecurity, especially how to recognise scams and protect the people using my software." },
   { name: "experience", text: "Opening my work timeline…", target: "experience" },
   { name: "projects", text: "Opening my project gallery…", target: "projects" },
   { name: "contact", text: "Let’s talk about your idea.", target: "contact" },

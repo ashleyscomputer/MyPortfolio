@@ -26,7 +26,7 @@ const Hero = () => {
                 Ashley Van Rooyen
               </h1>
               <p className="text-balance text-xl font-semibold text-cyan-100 md:text-2xl">
-                ICT graduate &amp; full-stack developer
+                Full Stack Developer
               </p>
               <p className="text-balance text-xl font-bold text-cyan-200 md:text-2xl">
                 Passionate about cybersecurity
