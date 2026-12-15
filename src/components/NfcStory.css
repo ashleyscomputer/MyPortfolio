@@ -77,3 +77,9 @@
 }
 
 
+@media (max-width: 767px), (max-height: 700px) {
+  .nfc-story { padding: 12px; gap: 8px; }
+  .nfc-story :is(.client-message, .ashley-reply p) { padding: 7px 11px; }
+  .nfc-story .nfc-demo { padding: 10px; }
+  .nfc-story .badge-tap { padding: 9px; margin: 7px 0; }
+}

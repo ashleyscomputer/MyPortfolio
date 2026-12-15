@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import GithubActivity from "./GithubActivity";
 import { BrainCircuit, ExternalLink, FileText, Github, Search } from "lucide-react";
 import DriftReveal from "./DriftReveal";
 import { projects, type Project } from "@/data/projects";
@@ -135,6 +136,7 @@ const Projects = () => {
           <motion.div variants={revealUp} className="mx-auto max-w-3xl text-center">
   
             <h2 className="text-4xl font-black md:text-5xl">Selected projects</h2>
+            <GithubActivity />
 
           </motion.div>
 

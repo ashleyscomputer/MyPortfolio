@@ -41,24 +41,24 @@ const contactItems = [
 
 const Contact = () => {
   return (
-    <section id="contact" className="scroll-mt-16 py-10 sm:py-14">
-      <div className="mx-auto max-w-6xl px-6">
-        <div id="quotation" className="grid items-center gap-7 md:grid-cols-2">
-          <div className="space-y-5">
-            <h2>Get in touch</h2>
-            <p className="text-muted-foreground">Tell me about your app or website.</p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+    <section id="contact" className="scroll-mt-16 py-5 md:py-10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div id="quotation" className="grid items-center gap-4 md:grid-cols-2">
+          <div className="space-y-3">
+            <h2>Let’s talk</h2>
+            <p className="text-muted-foreground">What would you like to build?</p>
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-3">
               <QuoteRequest />
               <Dialog>
-                <DialogTrigger className="inline-flex min-h-11 items-center gap-2 text-sm text-white underline-offset-4 hover:underline">
-                  <QrCode size={19} aria-hidden="true" /> Or scan here
+                <DialogTrigger className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 px-2 text-sm font-medium text-white transition-colors hover:bg-white/10 sm:px-5">
+                  <QrCode size={19} aria-hidden="true" /> Chat with me
                 </DialogTrigger>
-                <DialogContent data-lenis-prevent className="max-h-[90dvh] w-[92vw] max-w-sm overflow-y-auto rounded-2xl border-white/20 bg-black text-center text-white sm:rounded-2xl">
-                  <DialogTitle className="pt-4 text-xl">Chat with Ashley</DialogTitle>
+                <DialogContent data-lenis-prevent className="max-h-[95dvh] gap-3 p-5 w-[92vw] max-w-sm overflow-y-auto rounded-2xl border-white/20 bg-black text-center text-white sm:rounded-2xl">
+                  <DialogTitle className="pt-1 text-2xl">Chat with me</DialogTitle>
                   <DialogDescription className="text-neutral-300">
-                    Scan with your phone camera to open WhatsApp.
+                    Scan the code or tap below to start a WhatsApp chat.
                   </DialogDescription>
-                  <img src="/assets/ashley-whatsapp.png" alt="WhatsApp QR code for Ashley Van Rooyen" className="mx-auto aspect-square w-full max-w-[259px] rounded-xl" />
+                  <img src="/assets/ashley-whatsapp.png" alt="WhatsApp QR code for Ashley Van Rooyen" className="mx-auto aspect-square w-full max-w-[clamp(132px,calc(95dvh_-_224px),264px)] rounded-xl" />
                   <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full bg-white font-semibold text-black hover:bg-neutral-200">
                     Open WhatsApp
                   </a>
@@ -68,13 +68,13 @@ const Contact = () => {
           </div>
           <NfcStory />
         </div>
-        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-4">
+        <div className="mt-4 grid grid-cols-3 items-center border-t border-white/15 pt-2 sm:flex sm:flex-wrap sm:gap-x-6">
           {contactItems.map(({ label, href, icon: Icon, value }) => (
-            <a key={label} href={href} className="inline-flex min-h-11 items-center gap-2 text-sm hover:text-cyan-200">
-              <Icon size={16} />{label === "Email" ? value : label}
+            <a key={label} href={href} className="inline-flex min-h-11 items-center gap-1 text-xs hover:underline sm:text-sm">
+              <Icon size={16} />{label === "Email" ? <><span className="sm:hidden">Email</span><span className="hidden sm:inline">{value}</span></> : label}
             </a>
           ))}
-          <a className="py-3 text-sm underline" href="/Ashley-Van-Rooyen-CV-2025.pdf" download>Download CV</a>
+          <a className="py-3 text-xs underline sm:text-sm" href="/Ashley-Van-Rooyen-CV-2025.pdf" download>Download CV</a>
         </div>
       </div>
     </section>
