@@ -1,6 +1,10 @@
 import NfcStory from "./NfcStory";
-import { Github, Linkedin, Mail, Phone, ShieldCheck } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, QrCode, ShieldCheck } from "lucide-react";
 import QuoteRequest from "./QuoteRequest";
+
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ui/dialog";
+
+const whatsapp = "https://wa.me/27813229264";
 
 const contactItems = [
   {
@@ -30,7 +34,7 @@ const contactItems = [
   {
     label: "WhatsApp",
     value: "081 322 9264",
-    href: "https://wa.me/27813229264",
+    href: whatsapp,
     icon: Phone,
   },
 ];
@@ -43,7 +47,24 @@ const Contact = () => {
           <div className="space-y-5">
             <h2>Get in touch</h2>
             <p className="text-muted-foreground">Tell me about your app or website.</p>
-            <QuoteRequest />
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <QuoteRequest />
+              <Dialog>
+                <DialogTrigger className="inline-flex min-h-11 items-center gap-2 text-sm text-white underline-offset-4 hover:underline">
+                  <QrCode size={19} aria-hidden="true" /> Or scan here
+                </DialogTrigger>
+                <DialogContent data-lenis-prevent className="max-h-[90dvh] w-[92vw] max-w-sm overflow-y-auto rounded-2xl border-white/20 bg-black text-center text-white sm:rounded-2xl">
+                  <DialogTitle className="pt-4 text-xl">Chat with Ashley</DialogTitle>
+                  <DialogDescription className="text-neutral-300">
+                    Scan with your phone camera to open WhatsApp.
+                  </DialogDescription>
+                  <img src="/assets/ashley-whatsapp.png" alt="WhatsApp QR code for Ashley Van Rooyen" className="mx-auto aspect-square w-full max-w-[259px] rounded-xl" />
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full bg-white font-semibold text-black hover:bg-neutral-200">
+                    Open WhatsApp
+                  </a>
+                </DialogContent>
+              </Dialog>
+            </div>
           </div>
           <NfcStory />
         </div>
