@@ -47,8 +47,8 @@ const ProjectCard = ({ project }: { project: Project }) => {
     >
       {imageSrc && (
         <a className="block overflow-hidden border-b border-white/10" href={`/project/${project.slug}`} aria-label={`View ${project.title}`}>
-          <img width="864" height="388" loading="lazy" decoding="async" src={imageSrc}
-            alt={`${project.title} preview`} className="aspect-[864/388] w-full object-contain bg-black/25 p-2 motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.025]" />
+          <img width="864" height="388" loading={project.slug === "sneaker-resale-store" ? "eager" : "lazy"} src={imageSrc}
+            alt={`${project.title} preview`} className={`aspect-[864/388] w-full object-contain bg-black/25 ${project.slug === "sneaker-resale-store" ? "" : "p-2"} motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.025]`} />
         </a>
       )}
 

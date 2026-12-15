@@ -183,7 +183,7 @@ export const projects: Project[] = [
       live: "https://kick-street.vercel.app",
       repo: "https://github.com/ashleyscomputer/KickStreet",
     },
-    images: ["/assets/project-covers/kickstreet-desktop.webp"],
+    images: ["/assets/project-covers/kickstreet-store.jpg"],
   },
   {
     slug: "nfc-student-card",
