@@ -13,6 +13,7 @@ export type Project = {
   security?: string[];
   proofPoints?: string[];
   impact?: string;
+  privatePreview?: boolean;
   coverImage?: string;
   coverLabel?: string;
   links: {
@@ -179,11 +180,9 @@ export const projects: Project[] = [
     impact:
       "Shows full-stack product thinking: polished storefront UX, checkout planning, and operational admin features in one project.",
     coverLabel: "Security-minded commerce",
-    links: {
-      live: "https://kick-street.vercel.app",
-      repo: "https://github.com/ashleyscomputer/KickStreet",
-    },
-    images: ["/assets/project-covers/kickstreet-store.jpg"],
+    privatePreview: true,
+    links: {},
+    images: [],
   },
   {
     slug: "nfc-student-card",

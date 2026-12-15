@@ -1,3 +1,4 @@
+import PrivatePreview from "@/components/PrivatePreview";
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, CheckCircle, DatabaseZap, ExternalLink, Github, ShieldCheck, Sparkles, Target } from "lucide-react";
@@ -90,7 +91,9 @@ const ProjectDetail = () => {
       </header>
 
       <main>
-        {imageSrc && !project.coverImage ? (
+        {project.privatePreview ? (
+          <div className="h-48 md:h-64"><PrivatePreview /></div>
+        ) : imageSrc && !project.coverImage ? (
           <a href={imageSrc} target="_blank" rel="noreferrer" className="block bg-black/30">
             <img src={imageSrc} alt={`${project.title} landing page`} className="mx-auto max-h-[70svh] w-full object-contain" />
           </a>

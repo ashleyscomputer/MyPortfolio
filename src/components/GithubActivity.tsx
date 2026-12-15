@@ -8,12 +8,17 @@ export default function GithubActivity() {
     fetch("/api/activity", { signal: controller.signal })
       .then(response => response.ok ? response.json() : null)
       .then(data => {
-        if (Number.isInteger(data?.days) && data.days > 0 && data.days <= 7) setDays(data.days);
+        if (Number.isInteger(data?.days) && data.days >= 0 && data.days <= 7) setDays(data.days);
       })
       .catch(() => {});
     return () => controller.abort();
   }, []);
-  if (!days) return null;
+  if (days === undefined) return null;
+  if (days === 0) return (
+    <p className="mt-3 flex items-center justify-center gap-2 text-xs text-neutral-300">
+      <Github aria-hidden size={15} /> GitHub · Client activity hidden for privacy.
+    </p>
+  );
   return (
     <div className="mt-3 flex items-center justify-center gap-2 text-xs text-neutral-300">
       <Github aria-hidden size={15} />
