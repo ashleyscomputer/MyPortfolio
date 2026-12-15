@@ -1,4 +1,5 @@
-import { Plus, Award, Briefcase, PlayCircle, Trophy } from "lucide-react";
+import { useState } from "react";
+import { Terminal, Plus, Award, Briefcase, PlayCircle, Trophy } from "lucide-react";
 import ProfileTerminal from "@/components/ProfileTerminal";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
@@ -12,6 +13,7 @@ import Footer from "@/components/Footer";
 import { MotionConfig } from "framer-motion";
 
 const Index = () => {
+  const [terminalOpen, setTerminalOpen] = useState(false);
   return (
     <MotionConfig reducedMotion="user"><div className="relative min-h-screen overflow-x-clip bg-background">
 
@@ -21,8 +23,17 @@ const Index = () => {
         <Contact />
         <Projects />
         <section id="profile" className="profile-index mx-auto max-w-6xl scroll-mt-16 px-6">
-          <h2>Behind the code</h2>
-          <ProfileTerminal />
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="!mb-0">Behind the code</h2>
+            <button type="button" aria-expanded={terminalOpen} aria-controls="profile-terminal"
+              onClick={() => setTerminalOpen(!terminalOpen)}
+              className="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-neutral-400 hover:text-white">
+              <Terminal size={16} aria-hidden="true" /> whoami
+            </button>
+          </div>
+          <div id="profile-terminal" hidden={!terminalOpen}>
+            <ProfileTerminal />
+          </div>
           <div className="profile-list">
             {[
               { icon: Briefcase, title: "Experience", preview: "Follow my career timeline", content: <Experience /> },
