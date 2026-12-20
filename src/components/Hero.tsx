@@ -33,6 +33,10 @@ const Hero = () => {
               </p>
             </motion.div>
 
+            <motion.p variants={revealUp} className="text-sm leading-6 text-cyan-100 sm:text-base">
+              I build websites and apps for Kimberley businesses and offer in-person project visits.
+            </motion.p>
+
             <motion.div variants={revealUp} className="flex flex-col items-center gap-4 pt-2 sm:flex-row sm:flex-wrap lg:justify-start">
               <QuoteRequest />
               <Button size="lg" onClick={scrollToProjects} className="rounded-full px-7 shadow-[0_0_24px_rgba(34,211,238,0.22)]">
