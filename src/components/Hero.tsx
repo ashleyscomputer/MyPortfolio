@@ -171,9 +171,18 @@ const Hero = () => {
 
           <motion.div variants={cardReveal} className="mx-auto w-full max-w-sm overflow-hidden border border-white/15">
             <div className="overflow-hidden"><img src="/assets/Me.jpeg" alt="Ashley Van Rooyen" fetchPriority="high" className="hero-portrait aspect-[4/5] w-full object-cover" /></div>
-            <div className="flex items-center justify-center gap-4 bg-[#f4f4f4] px-5 py-3 text-slate-900">
-              <img src="/assets/security-plus.svg" alt="" width="68" height="68" />
-              <p className="text-base font-semibold">CompTIA Security+</p>
+            <div className="bg-[#f4f4f4] px-3 py-2.5 text-slate-900">
+              <div className="flex items-center justify-center gap-2.5">
+                <img src="/assets/security-plus.svg" alt="" width="34" height="34" className="size-[34px] shrink-0" />
+                <div className="text-left leading-tight">
+                  <p className="text-[11px] font-semibold text-slate-600">CompTIA Certified</p>
+                  <p className="text-[17px] font-extrabold tracking-tight">Security+</p>
+                </div>
+              </div>
+              <ul aria-label="Other credentials" className="mt-2 flex flex-wrap items-center justify-center gap-1.5 border-t border-slate-300 pt-2">
+                <li className="rounded-full border border-slate-300 bg-slate-200/70 px-2 py-0.5 text-center text-[10px] font-semibold leading-tight text-slate-700">IBM Cybersecurity Fundamentals</li>
+                <li className="rounded-full border border-slate-300 bg-slate-200/70 px-2 py-0.5 text-center text-[10px] font-semibold leading-tight text-slate-700">Oracle OCI GenAI Professional</li>
+              </ul>
             </div>
           </motion.div>
         </div>
