@@ -33,10 +33,10 @@ export default function QuoteRequest() {
   return (
     <Dialog onOpenChange={() => setDraft("")}>
       <DialogTrigger asChild>
-        <Button size="lg" className="rounded-full px-1 sm:px-6 bg-white text-black hover:bg-white">Request a quote</Button>
+        <Button size="lg" className="rounded-full px-1.5 text-xs min-[360px]:text-sm sm:px-6 bg-white text-black hover:bg-white">Request a quotation</Button>
       </DialogTrigger>
       <DialogContent className="max-h-[95dvh] gap-2 p-4 sm:p-5 w-[94vw] overflow-y-auto rounded-xl" data-lenis-prevent>
-        <DialogTitle className="text-2xl">Request a quote</DialogTitle>
+        <DialogTitle className="text-2xl">Request a quotation</DialogTitle>
         <DialogDescription>Share your idea, then send it by email or WhatsApp.</DialogDescription>
         <form onSubmit={prepare} onChange={() => setDraft("")} className="grid gap-2 text-sm">
           <label>Project type<select name="project" className={field}>
