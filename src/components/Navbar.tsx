@@ -2,6 +2,9 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "./ui/button";
 
+const navGlow =
+  "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border text-cyan-50 motion-safe:transition-shadow motion-safe:duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200";
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -25,7 +28,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between gap-2">
           <button
             onClick={() => scrollToSection("#hero")}
-            className="mr-auto text-left text-sm sm:text-lg font-bold text-white md:text-xl"
+            className={`${navGlow} mr-auto border-cyan-300/25 bg-slate-950/75 px-2 text-left text-xs shadow-[0_0_14px_#22d3ee24,inset_0_0_9px_#22d3ee14] hover:shadow-[0_0_21px_#22d3ee52,inset_0_0_12px_#22d3ee23] focus-visible:shadow-[0_0_21px_#22d3ee52] min-[360px]:px-3 sm:px-4 sm:text-base md:text-lg`}
           >
             <span className="striped-name">Ashley Van Rooyen</span>
 
@@ -46,9 +49,9 @@ const Navbar = () => {
               Download CV
             </a>
           </div>
-          <a href="/hire" className="group inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-white px-3 text-xs font-semibold text-black transition-shadow hover:shadow-[0_0_22px_#ffffff4d] sm:gap-2 sm:px-5 sm:text-sm">
-            Want to hire me?
-            <ArrowUpRight size={16} className="motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <a href="/hire" className={`${navGlow} group gap-1 border-cyan-200/65 bg-gradient-to-r from-slate-950 via-cyan-950 to-slate-950 px-2.5 text-[11px] font-semibold shadow-[0_0_20px_#22d3ee52,inset_0_0_11px_#22d3ee2e] hover:shadow-[0_0_27px_#22d3ee8a,inset_0_0_13px_#22d3ee4d] focus-visible:shadow-[0_0_27px_#22d3ee8a] min-[360px]:px-3 min-[360px]:text-xs sm:gap-2 sm:px-5 sm:text-sm`}>
+            <span className="striped-name">Want to hire me?</span>
+            <ArrowUpRight aria-hidden="true" size={16} className="shrink-0 text-cyan-200 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
           </a>
 
           {/* Mobile Menu Button */}
