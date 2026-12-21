@@ -6,8 +6,66 @@ import { Button } from "./ui/button";
 
 import { cardReveal, revealUp, staggerContainer } from "@/lib/animations";
 
+const terminalEffect = `
+  .portfolio-terminal {
+    font-family: "Fira Code", Hack, "JetBrains Mono", Menlo, Consolas, monospace;
+    font-variant-ligatures: none;
+    letter-spacing: 0;
+  }
+
+  .portfolio-terminal-track {
+    width: 13ch;
+    box-sizing: content-box;
+    border-inline-end: 2px solid #86efac;
+    animation: portfolio-terminal-type 7s linear infinite;
+  }
+
+  .portfolio-terminal-letters {
+    animation: portfolio-terminal-glitch 7s linear infinite;
+  }
+
+  @keyframes portfolio-terminal-type {
+    0% { width: 0; animation-timing-function: steps(13, end); }
+    13%, 84.5% { width: 13ch; }
+    90% { width: 13ch; animation-timing-function: steps(13, end); }
+    98%, 100% { width: 0; }
+  }
+
+  @keyframes portfolio-terminal-glitch {
+    0%, 84.5%, 90%, 100% {
+      transform: translateX(0);
+      text-shadow: 0 0 9px #4ade8070;
+    }
+    86% {
+      transform: translateX(-2px) skewX(-9deg);
+      text-shadow: -5px 0 #a3e635, 5px 0 #22d3ee;
+    }
+    88% {
+      transform: translateX(2px) skewX(6deg);
+      text-shadow: 4px 0 #a3e635, -4px 0 #22d3ee;
+    }
+  }
+
+  .portfolio-terminal[data-paused="true"] .portfolio-terminal-track {
+    animation: none;
+    border-color: transparent;
+  }
+
+  .portfolio-terminal[data-paused="true"] .portfolio-terminal-letters {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portfolio-terminal .portfolio-terminal-track,
+    .portfolio-terminal .portfolio-terminal-letters {
+      animation: none;
+      border-color: transparent;
+    }
+  }
+`;
+
 const Hero = () => {
-  const [glitchRun, setGlitchRun] = useState(0);
+  const [terminalPaused, setTerminalPaused] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
   const scrollToProjects = () => {
@@ -16,6 +74,7 @@ const Hero = () => {
 
   return (
     <section id="hero" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden pb-16 pt-24 sm:pt-28 lg:min-h-screen lg:pb-0">
+      <style>{terminalEffect}</style>
       <motion.div
         variants={staggerContainer}
         initial="hidden"
@@ -36,41 +95,16 @@ const Hero = () => {
                 <button
                   type="button"
                   disabled={Boolean(prefersReducedMotion)}
-                  onClick={() => setGlitchRun((run) => run + 1)}
-                  aria-description="Tap or press Enter to replay the glitch"
-                  className="relative inline-block whitespace-nowrap rounded-sm p-0 text-emerald-300 [text-shadow:0_0_12px_rgba(74,222,128,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
+                  onClick={() => setTerminalPaused((paused) => !paused)}
+                  aria-label={prefersReducedMotion ? "cybersecurity" : terminalPaused ? "Cybersecurity: resume animation" : "Cybersecurity: pause animation"}
+                  title={prefersReducedMotion ? undefined : terminalPaused ? "Resume typing animation" : "Pause typing animation"}
+                  data-paused={terminalPaused}
+                  className="portfolio-terminal relative inline-block whitespace-nowrap rounded-sm p-0 pr-[2px] text-green-300 enabled:hover:underline enabled:hover:decoration-dotted focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-300"
                 >
-                  cybersecurity
-                  {!prefersReducedMotion && (
-                    <span key={glitchRun} aria-hidden="true" className="pointer-events-none absolute inset-0 select-none motion-reduce:hidden">
-                      <span className="absolute inset-0 overflow-hidden">
-                        <motion.span
-                          className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-lime-300/45 to-transparent"
-                          initial={{ x: "-110%", opacity: 0 }}
-                          animate={{ x: ["-110%", "310%"], opacity: [0, 0.85, 0.75, 0] }}
-                          transition={{ duration: 1.05, ease: "linear", delay: glitchRun === 0 ? 0.85 : 0, repeat: glitchRun === 0 ? 1 : 0, repeatDelay: 0.8 }}
-                        />
-                      </span>
-                      <motion.span
-                        className="absolute inset-0 text-lime-300"
-                        style={{ clipPath: "inset(12% 0 48% 0)" }}
-                        initial={{ x: 0, opacity: 0 }}
-                        animate={{ x: [0, -9, 7, -5, 0], opacity: [0, 1, 0.9, 0.75, 0] }}
-                        transition={{ duration: 0.95, delay: glitchRun === 0 ? 0.9 : 0, repeat: glitchRun === 0 ? 1 : 0, repeatDelay: 0.85 }}
-                      >
-                        cybersecurity
-                      </motion.span>
-                      <motion.span
-                        className="absolute inset-0 text-cyan-300"
-                        style={{ clipPath: "inset(55% 0 9% 0)" }}
-                        initial={{ x: 0, opacity: 0 }}
-                        animate={{ x: [0, 8, -7, 5, 0], opacity: [0, 0.95, 0.87, 0.7, 0] }}
-                        transition={{ duration: 0.9, delay: glitchRun === 0 ? 0.95 : 0.05, repeat: glitchRun === 0 ? 1 : 0, repeatDelay: 0.9 }}
-                      >
-                        cybersecurity
-                      </motion.span>
-                    </span>
-                  )}
+                  <span aria-hidden="true" className="invisible">cybersecurity</span>
+                  <span aria-hidden="true" className="portfolio-terminal-track pointer-events-none absolute left-0 top-0 block overflow-hidden">
+                    <span className="portfolio-terminal-letters inline-block">cybersecurity</span>
+                  </span>
                 </button>
               </p>
             </motion.div>
