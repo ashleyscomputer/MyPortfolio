@@ -65,11 +65,6 @@ const terminalEffect = `
   }
 `;
 
-function shouldMuteRickroll(userAgent: string, touchPoints: number) {
-  return /Android|iPhone|iPad|iPod/i.test(userAgent)
-    || (/Macintosh/i.test(userAgent) && touchPoints > 1);
-}
-
 const Hero = () => {
   const [terminalPaused, setTerminalPaused] = useState(false);
   const [rickrollOpen, setRickrollOpen] = useState(false);
@@ -149,7 +144,7 @@ const Hero = () => {
                     {rickrollOpen && (
                       <iframe
                         className="aspect-video min-h-[200px] w-full rounded-lg border-0 bg-black"
-                        src={`https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1&rel=0${shouldMuteRickroll(navigator.userAgent, navigator.maxTouchPoints) ? "&mute=1" : ""}`}
+                        src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1&rel=0"
                         title="Rick Astley: Never Gonna Give You Up"
                         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                         allowFullScreen
