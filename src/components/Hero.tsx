@@ -17,30 +17,30 @@ const terminalEffect = `
     width: 13ch;
     box-sizing: content-box;
     border-inline-end: 2px solid #86efac;
-    animation: portfolio-terminal-type 7s linear infinite;
+    animation: portfolio-terminal-type 3s linear infinite;
   }
 
   .portfolio-terminal-letters {
-    animation: portfolio-terminal-glitch 7s linear infinite;
+    animation: portfolio-terminal-glitch 3s linear infinite;
   }
 
   @keyframes portfolio-terminal-type {
     0% { width: 0; animation-timing-function: steps(13, end); }
-    13%, 84.5% { width: 13ch; }
-    90% { width: 13ch; animation-timing-function: steps(13, end); }
-    98%, 100% { width: 0; }
+    30.333%, 63.667% { width: 13ch; }
+    76.5% { width: 13ch; animation-timing-function: steps(13, end); }
+    95.167%, 100% { width: 0; }
   }
 
   @keyframes portfolio-terminal-glitch {
-    0%, 84.5%, 90%, 100% {
+    0%, 63.667%, 76.5%, 100% {
       transform: translateX(0);
       text-shadow: 0 0 9px #4ade8070;
     }
-    86% {
+    67% {
       transform: translateX(-2px) skewX(-9deg);
       text-shadow: -5px 0 #a3e635, 5px 0 #22d3ee;
     }
-    88% {
+    72% {
       transform: translateX(2px) skewX(6deg);
       text-shadow: 4px 0 #a3e635, -4px 0 #22d3ee;
     }
