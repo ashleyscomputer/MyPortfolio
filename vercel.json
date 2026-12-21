@@ -1,6 +1,19 @@
 {
   "rewrites": [
-    { "source": "/project/:slug", "destination": "/index.html" },
-    { "source": "/hire", "destination": "/index.html" }
+    {
+      "source": "/project/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/hire",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/Ashley-Van-Rooyen-CV-2025.pdf",
+      "destination": "/Ashley-Van-Rooyen-CV-2026.pdf",
+      "permanent": false
+    }
   ]
 }

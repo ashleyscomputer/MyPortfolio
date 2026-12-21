@@ -28,7 +28,6 @@ export const experiences = [
     company: "SpecCon Holdings",
     period: "2023 – 2024",
     description: "I completed 72 modules in networking, technical support, operating systems, databases, security and technical reporting. My final integrated exam mark was 86.11%.",
-    link: { label: "View learnership document", href: "/Ashley-Van-Rooyen-NQF5.pdf" },
   },
 ];
 

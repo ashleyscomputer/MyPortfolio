@@ -56,7 +56,7 @@ export default function Hire() {
     <div className="hire-page">
       <header className="hire-header">
         <a href="/"><ArrowLeft size={17} /> Portfolio</a>
-        <a href="/Ashley-Van-Rooyen-CV-2025.pdf" download><Download size={16} /> Download CV</a>
+        <a href="/Ashley-Van-Rooyen-CV-2026.pdf" download><Download size={16} /> Download CV</a>
       </header>
       <main className="hire-main">
         <div className="hire-intro">

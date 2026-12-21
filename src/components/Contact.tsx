@@ -74,7 +74,7 @@ const Contact = () => {
               <Icon size={16} />{label === "Email" ? <><span className="sm:hidden">Email</span><span className="hidden sm:inline">{value}</span></> : label}
             </a>
           ))}
-          <a className="py-3 text-xs underline sm:text-sm" href="/Ashley-Van-Rooyen-CV-2025.pdf" download>Download CV</a>
+          <a className="py-3 text-xs underline sm:text-sm" href="/Ashley-Van-Rooyen-CV-2026.pdf" download>Download CV</a>
         </div>
       </div>
     </section>

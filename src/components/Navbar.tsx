@@ -37,7 +37,7 @@ const Navbar = () => {
                 {item.label}
               </button>
             ))}
-            <a href="/Ashley-Van-Rooyen-CV-2025.pdf" download className="text-sm font-medium hover:underline">
+            <a href="/Ashley-Van-Rooyen-CV-2026.pdf" download className="text-sm font-medium hover:underline">
               Download CV
             </a>
           </div>
@@ -67,7 +67,7 @@ const Navbar = () => {
                 {item.label}
               </button>
             ))}
-            <a href="/Ashley-Van-Rooyen-CV-2025.pdf" download>
+            <a href="/Ashley-Van-Rooyen-CV-2026.pdf" download>
               <Button variant="default" className="w-full rounded-full">
                 Download CV
               </Button>

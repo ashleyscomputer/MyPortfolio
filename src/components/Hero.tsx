@@ -121,7 +121,7 @@ const Hero = () => {
               </Button>
 
               <Button size="lg" variant="outline" className="rounded-full border-white/15 bg-white/5 px-7 backdrop-blur" asChild>
-                <a href="/Ashley-Van-Rooyen-CV-2025.pdf" download>
+                <a href="/Ashley-Van-Rooyen-CV-2026.pdf" download>
                   <Download className="h-4 w-4" />
                   Download CV
                 </a>
