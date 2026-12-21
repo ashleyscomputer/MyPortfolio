@@ -3,7 +3,27 @@ import { Mail, MessageCircle } from "lucide-react";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ui/dialog";
 
+const currentPortfolioMonth = new Intl.DateTimeFormat("en-ZA", {
+  timeZone: "Africa/Johannesburg",
+  year: "numeric",
+  month: "numeric",
+});
+const exampleMonthFormat = new Intl.DateTimeFormat("en-ZA", {
+  timeZone: "Africa/Johannesburg",
+  month: "long",
+  year: "numeric",
+});
+
+function getTimelineExample(now = new Date()) {
+  const parts = currentPortfolioMonth.formatToParts(now);
+  const year = Number(parts.find(part => part.type === "year")?.value);
+  const monthIndex = Number(parts.find(part => part.type === "month")?.value) - 1;
+  const target = new Date(Date.UTC(year, monthIndex + 3, 1, 12));
+  return "e.g. By " + exampleMonthFormat.format(target);
+}
+
 export default function QuoteRequest() {
+  const [timelineExample, setTimelineExample] = useState(getTimelineExample);
   const [draft, setDraft] = useState("");
   const field = "mt-1 block w-full rounded-md border border-white/20 bg-background px-3 py-1.5 text-base";
 
@@ -31,7 +51,10 @@ export default function QuoteRequest() {
   }
 
   return (
-    <Dialog onOpenChange={() => setDraft("")}>
+    <Dialog onOpenChange={(open) => {
+      setDraft("");
+      if (open) setTimelineExample(getTimelineExample());
+    }}>
       <DialogTrigger asChild>
         <Button size="lg" className="rounded-full px-1.5 text-xs min-[360px]:text-sm sm:px-6 bg-white text-black hover:bg-white">Request a quotation</Button>
       </DialogTrigger>
@@ -49,7 +72,7 @@ export default function QuoteRequest() {
             placeholder="Who will use it and what features do you need?" /></label>
           <div className="grid gap-2 grid-cols-2">
             <label>Budget (optional)<input name="budget" maxLength={40} placeholder="e.g. R10 000" className={field} /></label>
-            <label>Timeline (optional)<input name="timeline" maxLength={50} placeholder="e.g. By March" className={field} /></label>
+            <label>Timeline (optional)<input name="timeline" maxLength={50} placeholder={timelineExample} className={field} /></label>
           </div>
           <div className="grid gap-2 min-[360px]:grid-cols-2">
             <Button type="submit" value="email"><Mail />Email</Button>
