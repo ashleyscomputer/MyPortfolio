@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import QuoteRequest from "./QuoteRequest";
 import { Button } from "./ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ui/dialog";
 
 import { cardReveal, revealUp, staggerContainer } from "@/lib/animations";
 
@@ -66,6 +67,7 @@ const terminalEffect = `
 
 const Hero = () => {
   const [terminalPaused, setTerminalPaused] = useState(false);
+  const [rickrollOpen, setRickrollOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
   const scrollToProjects = () => {
@@ -128,16 +130,29 @@ const Hero = () => {
               </Button>
 
               <div className="group/easter relative">
-                <Button size="lg" variant="outline" className="rgb-easter-egg rounded-full px-6" asChild>
-                  <a
-                    href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Easter egg: opens Rick Astley Never Gonna Give You Up in a new tab. No passwords are stored or displayed."
-                  >
-                    View My Passwords 👀
-                  </a>
-                </Button>
+                <Dialog open={rickrollOpen} onOpenChange={setRickrollOpen}>
+                  <DialogTrigger asChild>
+                    <Button type="button" size="lg" variant="outline" className="rgb-easter-egg rounded-full px-6">
+                      View My Passwords 👀
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="max-h-[min(92dvh,48rem)] w-[calc(100%-1.5rem)] max-w-2xl overflow-y-auto rounded-2xl border-cyan-300/20 bg-slate-950 p-4 text-slate-50 sm:p-6">
+                    <div className="space-y-1.5 pr-8">
+                      <DialogTitle className="text-2xl font-bold tracking-tight">You got Rickrolled.</DialogTitle>
+                      <DialogDescription className="text-slate-300">No passwords here. If the video doesn’t start, tap play.</DialogDescription>
+                    </div>
+                    {rickrollOpen && (
+                      <iframe
+                        className="aspect-video min-h-[200px] w-full rounded-lg border-0 bg-black"
+                        src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1&rel=0"
+                        title="Rick Astley: Never Gonna Give You Up"
+                        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                        allowFullScreen
+                        referrerPolicy="strict-origin-when-cross-origin"
+                      />
+                    )}
+                  </DialogContent>
+                </Dialog>
                 <span className="pointer-events-none absolute left-1/2 top-[calc(100%+0.65rem)] w-max -translate-x-1/2 rounded-full border border-cyan-300/25 bg-background/90 px-3 py-1 text-xs text-cyan-100 opacity-0 shadow-[0_0_18px_rgba(34,211,238,0.18)] backdrop-blur transition-opacity group-hover/easter:opacity-100 group-focus-within/easter:opacity-100">
                   totally safe, trust me
                 </span>
