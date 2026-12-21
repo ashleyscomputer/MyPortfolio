@@ -1,11 +1,14 @@
 import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 import QuoteRequest from "./QuoteRequest";
 import { Button } from "./ui/button";
 
 import { cardReveal, revealUp, staggerContainer } from "@/lib/animations";
 
 const Hero = () => {
+  const [glitchRun, setGlitchRun] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
   const scrollToProjects = () => {
     document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" });
@@ -30,27 +33,37 @@ const Hero = () => {
               </p>
               <p className="text-balance text-xl font-bold text-cyan-200 md:text-2xl">
                 Passionate about{" "}
-                <span className="relative inline-block whitespace-nowrap">
+                <button
+                  type="button"
+                  disabled={Boolean(prefersReducedMotion)}
+                  onClick={() => setGlitchRun((run) => run + 1)}
+                  aria-description="Tap or press Enter to replay the glitch"
+                  className="relative inline-block whitespace-nowrap rounded-sm p-0 text-emerald-300 [text-shadow:0_0_12px_rgba(74,222,128,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
+                >
                   cybersecurity
-                  <motion.span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 select-none text-emerald-300 motion-reduce:hidden"
-                    style={{ clipPath: "inset(16% 0 52% 0)", opacity: 0 }}
-                    animate={{ x: [0, -2, 2, 0], opacity: [0, 0.75, 0.5, 0] }}
-                    transition={{ duration: 0.48, delay: 1.45, repeat: 1, repeatDelay: 4.5 }}
-                  >
-                    cybersecurity
-                  </motion.span>
-                  <motion.span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 select-none text-lime-300 motion-reduce:hidden"
-                    style={{ clipPath: "inset(60% 0 12% 0)", opacity: 0 }}
-                    animate={{ x: [0, 2, -1, 0], opacity: [0, 0.55, 0.35, 0] }}
-                    transition={{ duration: 0.44, delay: 1.53, repeat: 1, repeatDelay: 4.5 }}
-                  >
-                    cybersecurity
-                  </motion.span>
-                </span>
+                  {!prefersReducedMotion && (
+                    <span key={glitchRun} aria-hidden="true" className="pointer-events-none absolute inset-0 select-none motion-reduce:hidden">
+                      <motion.span
+                        className="absolute inset-0 text-lime-200"
+                        style={{ clipPath: "inset(12% 0 48% 0)" }}
+                        initial={{ x: 0, opacity: 0 }}
+                        animate={{ x: [0, -5, 4, -3, 0], opacity: [0, 0.95, 0.8, 0.65, 0] }}
+                        transition={{ duration: 0.95, delay: glitchRun === 0 ? 0.9 : 0, repeat: glitchRun === 0 ? 1 : 0, repeatDelay: 0.85 }}
+                      >
+                        cybersecurity
+                      </motion.span>
+                      <motion.span
+                        className="absolute inset-0 text-cyan-200"
+                        style={{ clipPath: "inset(55% 0 9% 0)" }}
+                        initial={{ x: 0, opacity: 0 }}
+                        animate={{ x: [0, 5, -4, 3, 0], opacity: [0, 0.9, 0.7, 0.55, 0] }}
+                        transition={{ duration: 0.9, delay: glitchRun === 0 ? 0.95 : 0.05, repeat: glitchRun === 0 ? 1 : 0, repeatDelay: 0.9 }}
+                      >
+                        cybersecurity
+                      </motion.span>
+                    </span>
+                  )}
+                </button>
               </p>
             </motion.div>
 
