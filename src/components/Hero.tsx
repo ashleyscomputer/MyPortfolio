@@ -153,7 +153,7 @@ const Hero = () => {
                     )}
                   </DialogContent>
                 </Dialog>
-                <span className="pointer-events-none absolute left-1/2 top-[calc(100%+0.65rem)] w-max -translate-x-1/2 rounded-full border border-cyan-300/25 bg-background/90 px-3 py-1 text-xs text-cyan-100 opacity-0 shadow-[0_0_18px_rgba(34,211,238,0.18)] backdrop-blur transition-opacity group-hover/easter:opacity-100 group-focus-within/easter:opacity-100">
+                <span className="pointer-events-none absolute left-1/2 top-[calc(100%+0.65rem)] w-max -translate-x-1/2 rounded-full border border-cyan-300/25 bg-background/90 px-3 py-1 text-xs text-cyan-100 invisible opacity-0 shadow-[0_0_18px_rgba(34,211,238,0.18)] backdrop-blur transition-opacity [@media(hover:hover)_and_(pointer:fine)]:group-hover/easter:visible [@media(hover:hover)_and_(pointer:fine)]:group-hover/easter:opacity-100">
                   totally safe, trust me
                 </span>
               </div>
