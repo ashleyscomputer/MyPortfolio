@@ -139,7 +139,7 @@ const Hero = () => {
                   <DialogContent className="max-h-[min(92dvh,48rem)] w-[calc(100%-1.5rem)] max-w-2xl overflow-y-auto rounded-2xl border-cyan-300/20 bg-slate-950 p-4 text-slate-50 sm:p-6">
                     <div className="space-y-1.5 pr-8">
                       <DialogTitle className="text-2xl font-bold tracking-tight">You got Rickrolled.</DialogTitle>
-                      <DialogDescription className="text-slate-300">No passwords here. If the video doesn’t start, tap play.</DialogDescription>
+                      <DialogDescription className="text-slate-300">No passwords here.</DialogDescription>
                     </div>
                     {rickrollOpen && (
                       <iframe
