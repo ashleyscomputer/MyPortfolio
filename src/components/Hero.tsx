@@ -43,20 +43,28 @@ const Hero = () => {
                   cybersecurity
                   {!prefersReducedMotion && (
                     <span key={glitchRun} aria-hidden="true" className="pointer-events-none absolute inset-0 select-none motion-reduce:hidden">
+                      <span className="absolute inset-0 overflow-hidden">
+                        <motion.span
+                          className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-lime-300/45 to-transparent"
+                          initial={{ x: "-110%", opacity: 0 }}
+                          animate={{ x: ["-110%", "310%"], opacity: [0, 0.85, 0.75, 0] }}
+                          transition={{ duration: 1.05, ease: "linear", delay: glitchRun === 0 ? 0.85 : 0, repeat: glitchRun === 0 ? 1 : 0, repeatDelay: 0.8 }}
+                        />
+                      </span>
                       <motion.span
-                        className="absolute inset-0 text-lime-200"
+                        className="absolute inset-0 text-lime-300"
                         style={{ clipPath: "inset(12% 0 48% 0)" }}
                         initial={{ x: 0, opacity: 0 }}
-                        animate={{ x: [0, -5, 4, -3, 0], opacity: [0, 0.95, 0.8, 0.65, 0] }}
+                        animate={{ x: [0, -9, 7, -5, 0], opacity: [0, 1, 0.9, 0.75, 0] }}
                         transition={{ duration: 0.95, delay: glitchRun === 0 ? 0.9 : 0, repeat: glitchRun === 0 ? 1 : 0, repeatDelay: 0.85 }}
                       >
                         cybersecurity
                       </motion.span>
                       <motion.span
-                        className="absolute inset-0 text-cyan-200"
+                        className="absolute inset-0 text-cyan-300"
                         style={{ clipPath: "inset(55% 0 9% 0)" }}
                         initial={{ x: 0, opacity: 0 }}
-                        animate={{ x: [0, 5, -4, 3, 0], opacity: [0, 0.9, 0.7, 0.55, 0] }}
+                        animate={{ x: [0, 8, -7, 5, 0], opacity: [0, 0.95, 0.87, 0.7, 0] }}
                         transition={{ duration: 0.9, delay: glitchRun === 0 ? 0.95 : 0.05, repeat: glitchRun === 0 ? 1 : 0, repeatDelay: 0.9 }}
                       >
                         cybersecurity
