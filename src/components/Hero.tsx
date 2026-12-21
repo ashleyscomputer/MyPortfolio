@@ -34,7 +34,7 @@ const Hero = () => {
             </motion.div>
 
             <motion.p variants={revealUp} className="text-sm leading-6 text-cyan-100 sm:text-base">
-              I build websites and apps for Kimberley businesses and offer in-person project visits.
+              I build websites and apps that help businesses worldwide turn more visits into bookings, orders, and sales.
             </motion.p>
 
             <motion.div variants={revealUp} className="flex flex-col items-center gap-4 pt-2 sm:flex-row sm:flex-wrap lg:justify-start">
