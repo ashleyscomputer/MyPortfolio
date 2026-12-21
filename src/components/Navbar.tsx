@@ -25,15 +25,7 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 z-50 w-full bg-gradient-to-b from-black/85 to-black/65 backdrop-blur-xl">
       <div className="container mx-auto px-3 sm:px-6 py-3">
-        <div className="flex items-center justify-between gap-2">
-          <button
-            onClick={() => scrollToSection("#hero")}
-            className={`${navGlow} mr-auto border-cyan-300/25 bg-slate-950/75 px-2 text-left text-xs shadow-[0_0_14px_#22d3ee24,inset_0_0_9px_#22d3ee14] hover:shadow-[0_0_21px_#22d3ee52,inset_0_0_12px_#22d3ee23] focus-visible:shadow-[0_0_21px_#22d3ee52] min-[360px]:px-3 sm:px-4 sm:text-base md:text-lg`}
-          >
-            <span className="striped-name">Ashley Van Rooyen</span>
-
-          </button>
-
+        <div className="flex items-center justify-end gap-2">
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-6 mr-3">
             {navItems.map((item) => (
