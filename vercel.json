@@ -11,6 +11,11 @@
   ],
   "redirects": [
     {
+      "source": "/analytics",
+      "destination": "https://vercel.com/ashleyscomputers-projects/my-portfolio/analytics",
+      "permanent": false
+    },
+    {
       "source": "/Ashley-Van-Rooyen-CV-2025.pdf",
       "destination": "/Ashley-Van-Rooyen-CV-2026.pdf",
       "permanent": false
