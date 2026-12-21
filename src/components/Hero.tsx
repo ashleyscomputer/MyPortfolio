@@ -68,6 +68,10 @@ const terminalEffect = `
 const Hero = () => {
   const [terminalPaused, setTerminalPaused] = useState(false);
   const [rickrollOpen, setRickrollOpen] = useState(false);
+  // Touch browsers can block unmuted autoplay in a third-party frame.
+  // Let the first tap inside the player start playback with sound instead.
+  const touchPlayback = rickrollOpen && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const rickrollSrc = `https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=${touchPlayback ? "0" : "1"}&controls=1&playsinline=1&rel=0`;
   const prefersReducedMotion = useReducedMotion();
 
   const scrollToProjects = () => {
@@ -144,7 +148,7 @@ const Hero = () => {
                     {rickrollOpen && (
                       <iframe
                         className="aspect-video min-h-[200px] w-full rounded-lg border-0 bg-black"
-                        src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1&rel=0"
+                        src={rickrollSrc}
                         title="Rick Astley: Never Gonna Give You Up"
                         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                         allowFullScreen
