@@ -1,11 +1,9 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { certifications } from "@/data/certifications";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { cardReveal, revealUp, staggerContainer, viewportOnce } from "@/lib/animations";
 
 const Certifications = () => {
-  const [playing, setPlaying] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   return (
     <section id="certifications" className="relative py-12 sm:py-16 lg:py-20">
       <div className="container mx-auto px-6">
@@ -21,16 +19,14 @@ const Certifications = () => {
           </motion.div>
 
           <article className="credential">
-            <div className="plaque-stage" role="img" aria-label="Rotating two-sided CompTIA Security+ plaque for Ashley Van Rooyen">
-              <div className="plaque" style={{ animationPlayState: playing ? "running" : "paused" }} aria-hidden="true">
+            <div className="plaque-stage" role="img" aria-label="Two-sided CompTIA Security+ plaque for Ashley Van Rooyen">
+              <div className="plaque motion-reduce:!animate-none" style={{ animationDuration: "4.8s", animationIterationCount: 1, animationFillMode: "forwards" }} aria-hidden="true">
                 {Array.from({ length: 9 }, (_, i) => <i key={i} className="plaque-edge" style={{ transform: `translateZ(${i - 4}px)` }} />)}
                 <div className="plaque-face"><small>ASHLEY VAN ROOYEN</small><img src="/assets/security-plus.svg" alt="" loading="lazy" /><span>CompTIA Security+</span></div>
                 <div className="plaque-face plaque-back"><small>ASHLEY VAN ROOYEN</small><strong>Security+</strong><span>CompTIA</span></div>
               </div>
             </div>
-            <div><h3>CompTIA Security+</h3>
-              <button type="button" onClick={() => setPlaying(!playing)}>{playing ? "Pause rotation" : "Resume rotation"}</button>
-            </div>
+            <div><h3>CompTIA Security+</h3></div>
           </article>
           <motion.div variants={staggerContainer} className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
             {certifications.map((cert) => (
