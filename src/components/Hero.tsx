@@ -29,7 +29,28 @@ const Hero = () => {
                 Full Stack Developer
               </p>
               <p className="text-balance text-xl font-bold text-cyan-200 md:text-2xl">
-                Passionate about cybersecurity
+                Passionate about{" "}
+                <span className="relative inline-block whitespace-nowrap">
+                  cybersecurity
+                  <motion.span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 select-none text-emerald-300 motion-reduce:hidden"
+                    style={{ clipPath: "inset(16% 0 52% 0)", opacity: 0 }}
+                    animate={{ x: [0, -2, 2, 0], opacity: [0, 0.75, 0.5, 0] }}
+                    transition={{ duration: 0.48, delay: 1.45, repeat: 1, repeatDelay: 4.5 }}
+                  >
+                    cybersecurity
+                  </motion.span>
+                  <motion.span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 select-none text-lime-300 motion-reduce:hidden"
+                    style={{ clipPath: "inset(60% 0 12% 0)", opacity: 0 }}
+                    animate={{ x: [0, 2, -1, 0], opacity: [0, 0.55, 0.35, 0] }}
+                    transition={{ duration: 0.44, delay: 1.53, repeat: 1, repeatDelay: 4.5 }}
+                  >
+                    cybersecurity
+                  </motion.span>
+                </span>
               </p>
             </motion.div>
 
